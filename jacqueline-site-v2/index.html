@@ -647,6 +647,7 @@ function gtag_report_conversion(url) {
   .pr-logo--hardis{font-family:'Belleza', sans-serif;font-size:.86rem;letter-spacing:.3em;text-transform:uppercase;}
   .pr-logo-img{display:block;height:1.55rem;width:auto;}
   .pr-logo--bonbon{font-family:'Newsreader', serif;font-style:italic;font-weight:500;font-size:1.12rem;letter-spacing:-.02em;}
+  .pr-logo--fdl{font-family:'Newsreader', serif;font-weight:500;font-size:.98rem;letter-spacing:.02em;text-transform:uppercase;}
   .pr-logo--yonder{font-family:'Helvetica Neue', Arial, sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;}
   .pr-card-img{display:block;aspect-ratio:4 / 3.4;overflow:hidden;background:#d8cfc2;}
   .pr-card-img img{width:100%;height:100%;object-fit:cover;}
@@ -1100,6 +1101,18 @@ function gtag_report_conversion(url) {
             <span class="pr-card-head"><span class="pr-logo pr-logo--yonder">Yonder</span><span class="pr-cat">Les tops</span></span>
             <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
             <span class="pr-card-body"><span class="pr-card-title">Les meilleurs restaurants Yonder 2026</span><i></i><i></i><i></i></span>
+          </span>
+        </a>
+      </li>
+      <li class="pr-item" data-reveal>
+        <a class="pr-link" href="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026" target="_blank" rel="noopener" data-pr="fdl">
+          <span class="pr-meta label">Nouvelles adresses</span>
+          <span class="pr-pub">Fine Dining Lovers</span>
+          <span class="pr-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span>
+          <span class="pr-card" aria-hidden="true">
+            <span class="pr-card-head"><span class="pr-logo pr-logo--fdl">Fine Dining Lovers</span><span class="pr-cat">Explorer</span></span>
+            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+            <span class="pr-card-body"><span class="pr-card-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span><i></i><i></i><i></i></span>
           </span>
         </a>
       </li>
@@ -2257,7 +2270,8 @@ function gtag_report_conversion(url) {
       var w = card.offsetWidth, h = card.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
       var x = mx + 28, y = my - h * .55;
       if(x + w > vw - 16) x = mx - w - 28;
-      y = Math.max(16, Math.min(vh - h - 16, y));
+      var hd = document.getElementById("header"), minY = (hd ? hd.getBoundingClientRect().bottom : 0) + 16;
+      y = Math.max(minY, Math.min(vh - h - 16, y));
       card.style.setProperty("--px", x + "px"); card.style.setProperty("--py", y + "px");
     }
     a.addEventListener("mousemove", function(e){ if(!fine.matches) return; mx = e.clientX; my = e.clientY; if(!raf) raf = requestAnimationFrame(place); });
