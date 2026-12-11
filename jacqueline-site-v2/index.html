@@ -623,6 +623,51 @@ function gtag_report_conversion(url) {
   .foot-evin{position:relative;padding:1rem 0;font-size:.8rem;font-style:italic;color:rgba(217,206,183,.68);border-top:1px solid rgba(217,206,183,.12);}
   @media (max-width: 760px){ .foot-cols{grid-template-columns:1fr 1fr;row-gap:2.2rem;} .foot-legal{flex-direction:column;gap:.5rem;} }
 
+  /* ============ LA PRESSE ============
+     each publication: its name, large and centred; a preview of the
+     article follows the pointer on hover (desktop), and opens inline on
+     the title in the middle of the screen (touch) */
+  .press{padding-bottom:calc(var(--section) * .8);}
+  .pr-list{list-style:none;margin-top:clamp(2.5rem, 6vw, 4.5rem);border-top:1px solid rgba(74,22,19,.16);}
+  .pr-item{border-bottom:1px solid rgba(74,22,19,.16);}
+  .pr-link{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:clamp(1.8rem, 4.5vw, 3.2rem) 0;text-decoration:none;color:var(--encre);}
+  .pr-meta{color:var(--bourgogne);}
+  .pr-pub{font-family:'Newsreader', serif;font-weight:300;font-size:clamp(2.3rem, 8.4vw, 6.4rem);line-height:1;letter-spacing:-.02em;transition:color .5s ease, letter-spacing .9s var(--ease), opacity .5s ease;}
+  .pr-title{font-family:'Newsreader', serif;font-style:italic;font-size:clamp(.98rem, 1.5vw, 1.15rem);line-height:1.4;color:var(--gris);max-width:34rem;}
+  .pr-list:hover .pr-pub{opacity:.32;}
+  .pr-list .pr-link:hover .pr-pub,.pr-list .pr-link:focus-visible .pr-pub{opacity:1;color:var(--bourgogne);font-style:italic;letter-spacing:-.01em;}
+  .pr-link:focus-visible{outline:1px solid var(--bourgogne);outline-offset:-1px;}
+
+  /* the preview: a small newspaper page — masthead, photograph, headline, columns */
+  .pr-card{display:block;width:17.5rem;background:#fbf8f2;color:var(--encre);box-shadow:0 30px 60px -24px rgba(36,26,23,.45);text-align:left;pointer-events:none;}
+  .pr-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.8rem .95rem .65rem;border-bottom:1px solid var(--encre);}
+  .pr-cat{overflow:hidden;text-overflow:ellipsis;min-width:0;font-family:'Belleza', sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);white-space:nowrap;}
+  .pr-logo{font-size:1rem;line-height:1;white-space:nowrap;}
+  .pr-logo--tribune{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:.92rem;letter-spacing:-.01em;}
+  .pr-logo--hardis{font-family:'Belleza', sans-serif;font-size:.86rem;letter-spacing:.3em;text-transform:uppercase;}
+  .pr-logo--bonbon{font-family:'Newsreader', serif;font-style:italic;font-weight:500;font-size:1.12rem;letter-spacing:-.02em;}
+  .pr-logo--yonder{font-family:'Helvetica Neue', Arial, sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;}
+  .pr-card-img{display:block;aspect-ratio:16 / 10.5;overflow:hidden;background:#d8cfc2;}
+  .pr-card-img img{width:100%;height:100%;object-fit:cover;}
+  .pr-card-body{display:block;padding:.75rem .95rem 1rem;}
+  .pr-card-title{display:block;font-family:'Newsreader', serif;font-size:.98rem;line-height:1.25;margin-bottom:.7rem;}
+  .pr-card-body i{display:block;height:.26rem;margin-top:.42rem;background:rgba(43,33,30,.13);}
+  .pr-card-body i:nth-of-type(2){width:92%;}
+  .pr-card-body i:nth-of-type(3){width:64%;}
+
+  /* desktop: the card floats beside the pointer */
+  @media (hover: hover) and (pointer: fine){
+    .pr-card{position:fixed;left:0;top:0;z-index:40;opacity:0;visibility:hidden;transform:translate3d(var(--px,0), var(--py,0), 0) rotate(var(--pr,0deg)) scale(.92);transition:opacity .35s ease, visibility 0s .35s, transform .5s var(--ease);}
+    .pr-link.is-hover .pr-card{opacity:1;visibility:visible;transform:translate3d(var(--px,0), var(--py,0), 0) rotate(var(--pr,0deg)) scale(1);transition:opacity .35s ease, visibility 0s 0s, transform .5s var(--ease);}
+  }
+  /* touch: the title nearest the middle of the screen opens its preview */
+  @media not all and (hover: hover) and (pointer: fine){
+    .pr-card{width:min(17.5rem, 78vw);max-height:0;overflow:hidden;opacity:0;margin-top:0;box-shadow:none;transition:max-height .9s var(--ease), opacity .6s ease, margin .9s var(--ease), box-shadow .6s ease;}
+    .pr-link.is-near .pr-card{max-height:26rem;opacity:1;margin-top:1.2rem;box-shadow:0 24px 44px -22px rgba(36,26,23,.42);}
+    .pr-link.is-near .pr-pub{color:var(--bourgogne);font-style:italic;}
+  }
+  @media (prefers-reduced-motion: reduce){ .pr-card,.pr-pub{transition:none !important;} }
+
   /* ============ MOBILE BOOKING BAR ============ */
   .book-bar{display:none;}
   @media (max-width: 760px){
@@ -848,8 +893,9 @@ function gtag_report_conversion(url) {
     <li><a href="#sequences">Les séquences <span>02</span></a></li>
     <li><a href="#carte" data-open-carte="menu">La carte &amp; les vins <span>03</span></a></li>
     <li><a href="#chef">Le chef <span>04</span></a></li>
-    <li><a href="#infos">Infos &amp; réservation <span>05</span></a></li>
-    <li><a href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_45e90ce2-3bd6-40c4-be2a-33f731c5031b&amp;language=fr&amp;primary-color=8b251d" target="_blank" rel="noopener">Bon cadeau <span>06</span></a></li>
+    <li><a href="#presse">La presse <span>05</span></a></li>
+    <li><a href="#infos">Infos &amp; réservation <span>06</span></a></li>
+    <li><a href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_45e90ce2-3bd6-40c4-be2a-33f731c5031b&amp;language=fr&amp;primary-color=8b251d" target="_blank" rel="noopener">Bon cadeau <span>07</span></a></li>
   </ul>
   <svg class="nav-pic" viewBox="0 0 307.11 470.75" aria-hidden="true"><use href="#monogram" fill="currentColor"/></svg>
   <div class="nav-foot label">
@@ -907,15 +953,15 @@ function gtag_report_conversion(url) {
     <div class="seq-track" id="seq-track" tabindex="0" aria-label="Faire défiler les séquences">
       <figure class="seq-card">
         <div class="illu" data-ink="illu" data-char="iode" data-src="assets/img/illu-iode.webp"><picture><source srcset="assets/img/illu-iode.webp" type="image/webp"><img src="assets/img/illu-iode.jpg" alt="Illustration de la séquence iode" loading="lazy" draggable="false" width="472" height="1456"></picture></div>
-        <figcaption><span class="num label">01</span><p class="name">Séquence iode</p><p class="dish">Choux brûlé, crème d’algues</p></figcaption>
+        <figcaption><span class="num label">01</span><p class="name">Séquence iode</p><p class="dish">Chou brûlé, crème d’algues</p></figcaption>
       </figure>
       <figure class="seq-card">
         <div class="illu" data-ink="illu" data-char="vegetal" data-src="assets/img/illu-vegetal.webp"><picture><source srcset="assets/img/illu-vegetal.webp" type="image/webp"><img src="assets/img/illu-vegetal.jpg" alt="Illustration de la séquence végétale" loading="lazy" draggable="false" width="472" height="1456"></picture></div>
-        <figcaption><span class="num label">02</span><p class="name">Séquence végétale</p><p class="dish">Le champignon</p></figcaption>
+        <figcaption><span class="num label">02</span><p class="name">Séquence végétale</p><p class="dish">Le topinambour</p></figcaption>
       </figure>
       <figure class="seq-card">
         <div class="illu" data-ink="illu" data-char="corse" data-src="assets/img/illu-corse.webp"><picture><source srcset="assets/img/illu-corse.webp" type="image/webp"><img src="assets/img/illu-corse.jpg" alt="Illustration de la séquence corsée" loading="lazy" draggable="false" width="472" height="1456"></picture></div>
-        <figcaption><span class="num label">03</span><p class="name">Séquence corsée</p><p class="dish">Seiche, boeuf</p></figcaption>
+        <figcaption><span class="num label">03</span><p class="name">Séquence corsée</p><p class="dish">Langoustines, boeuf</p></figcaption>
       </figure>
       <figure class="seq-card">
         <div class="illu" data-ink="illu" data-char="fruite" data-src="assets/img/illu-fruite.webp"><picture><source srcset="assets/img/illu-fruite.webp" type="image/webp"><img src="assets/img/illu-fruite.jpg" alt="Illustration de la séquence fruitée" loading="lazy" draggable="false" width="472" height="1456"></picture></div>
@@ -943,7 +989,7 @@ function gtag_report_conversion(url) {
       <a class="card card--paper" href="#vins" data-open-carte="vins" data-reveal>
         <span class="label">La carte des vins</span>
         <ul class="card-list">
-          <li>Champagnes &amp; bulles</li><li>Macérations &amp; rosés</li><li>Blancs</li><li>Rouges</li><li>Italie &amp; Californie</li><li>Doux, sans alcool &amp; cocktail</li>
+          <li>Champagnes &amp; bulles</li><li>Macérations &amp; rosés</li><li>Blancs</li><li>Rouges</li><li>Italie &amp; Californie</li><li>Doux &amp; sans alcool</li>
         </ul>
         <svg class="card-pic" viewBox="0 0 307.11 470.75" aria-hidden="true"><use href="#monogram" fill="currentColor"/></svg>
         <span class="pill label">Voir les vins</span>
@@ -1002,6 +1048,64 @@ function gtag_report_conversion(url) {
     </div>
   </section>
 
+  <!-- PRESSE -->
+  <section class="section press center" id="presse" aria-labelledby="presse-t">
+    <div class="wrap">
+      <span class="label eyebrow" data-reveal>La presse</span>
+      <h2 class="h2" id="presse-t" data-reveal>Jacqueline dans la presse</h2>
+      <ul class="pr-list">
+      <li class="pr-item" data-reveal>
+        <a class="pr-link" href="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien" target="_blank" rel="noopener" data-pr="tribune">
+          <span class="pr-meta label">François Simon</span>
+          <span class="pr-pub">La Tribune Dimanche</span>
+          <span class="pr-title">François Simon a testé pour vous Jacqueline, dans le 9<sup>e</sup> arrondissement parisien</span>
+          <span class="pr-card" aria-hidden="true">
+            <span class="pr-card-head"><span class="pr-logo pr-logo--tribune">La Tribune Dimanche</span><span class="pr-cat">Gastronomie &amp; sorties</span></span>
+            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+            <span class="pr-card-body"><span class="pr-card-title">François Simon a testé pour vous Jacqueline, dans le 9<sup>e</sup> arrondissement parisien</span><i></i><i></i><i></i></span>
+          </span>
+        </a>
+      </li>
+      <li class="pr-item" data-reveal>
+        <a class="pr-link" href="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/" target="_blank" rel="noopener" data-pr="hardis">
+          <span class="pr-meta label">Club Pépites</span>
+          <span class="pr-pub">Les Hardis</span>
+          <span class="pr-title">Club Pépites&nbsp;: producteurs et chefs, l’entretien</span>
+          <span class="pr-card" aria-hidden="true">
+            <span class="pr-card-head"><span class="pr-logo pr-logo--hardis">Les Hardis</span><span class="pr-cat">Novembre 2026</span></span>
+            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+            <span class="pr-card-body"><span class="pr-card-title">Club Pépites&nbsp;: producteurs et chefs, l’entretien</span><i></i><i></i><i></i></span>
+          </span>
+        </a>
+      </li>
+      <li class="pr-item" data-reveal>
+        <a class="pr-link" href="https://www.lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/" target="_blank" rel="noopener" data-pr="bonbon">
+          <span class="pr-meta label">Coups de cœur</span>
+          <span class="pr-pub">Le Bonbon</span>
+          <span class="pr-title">Nouveaux restaurants&nbsp;: les coups de cœur de décembre à Paris</span>
+          <span class="pr-card" aria-hidden="true">
+            <span class="pr-card-head"><span class="pr-logo pr-logo--bonbon">Le Bonbon</span><span class="pr-cat">Décembre 2026</span></span>
+            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+            <span class="pr-card-body"><span class="pr-card-title">Nouveaux restaurants&nbsp;: les coups de cœur de décembre à Paris</span><i></i><i></i><i></i></span>
+          </span>
+        </a>
+      </li>
+      <li class="pr-item" data-reveal>
+        <a class="pr-link" href="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026" target="_blank" rel="noopener" data-pr="yonder">
+          <span class="pr-meta label">Sélection 2026</span>
+          <span class="pr-pub">Yonder</span>
+          <span class="pr-title">Les meilleurs restaurants Yonder 2026</span>
+          <span class="pr-card" aria-hidden="true">
+            <span class="pr-card-head"><span class="pr-logo pr-logo--yonder">Yonder</span><span class="pr-cat">Les tops</span></span>
+            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+            <span class="pr-card-body"><span class="pr-card-title">Les meilleurs restaurants Yonder 2026</span><i></i><i></i><i></i></span>
+          </span>
+        </a>
+      </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- RÉSERVER -->
   <section class="section reserve center" id="infos">
     <div class="wrap">
@@ -1052,89 +1156,89 @@ function gtag_report_conversion(url) {
           <h3 class="mn-title">Apéritifs</h3>
           <div class="mn-dish">
             <p class="mn-name">Huître Pochée</p>
-            <p class="mn-desc">Lait de Fenouil, Condiment Salicorne et Wasabi</p>
+            <p class="mn-desc">Lait de Fenouil, Salicorne et Wasabi</p>
             <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Sulfites · Mollusques</p>
           </div>
           <div class="mn-dish">
-            <p class="mn-name">Consommé d’Oignon aux Herbes</p>
-            <p class="mn-desc">Crème Crue, Confit d’Oignon et Câpres</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Gluten · Lactose · Soja</p>
+            <p class="mn-name">Consommé d’Oignon</p>
+            <p class="mn-desc">Crème Crue, Câpres</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Gluten · Lactose</p>
           </div>
           <div class="mn-dish">
             <p class="mn-name">Moules à la Flamme</p>
-            <p class="mn-desc">Laquage Piment et Emulsion au Saté</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Sulfites · Arachides · Œufs · Mollusques · Soja</p>
+            <p class="mn-desc">Piment, Saté</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Sulfites · Arachides · Œufs · Mollusques</p>
           </div>
         </section>
         <section class="mn-sec">
           <h3 class="mn-title">Séquence iode</h3>
           <div class="mn-dish">
-            <p class="mn-name">Choux Brûlé</p>
-            <p class="mn-desc">Condiment Nori, Beurre Blanc à la Dulse et Oeufs de Truite</p>
+            <p class="mn-name">Chou Brûlé</p>
+            <p class="mn-desc">Condiment Nori, Oeufs de Truite</p>
             <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Sulfites</p>
           </div>
           <div class="mn-dish">
             <p class="mn-name">Crème d’Algues</p>
-            <p class="mn-desc">Navet Mariné et Coulis à la Capucine</p>
+            <p class="mn-desc">Navet Mariné, Capucine</p>
             <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose</p>
           </div>
         </section>
         <section class="mn-sec">
           <h3 class="mn-title">Séquence végétale</h3>
-          <p class="mn-sub">Le champignon</p>
+          <p class="mn-sub">Le topinambour</p>
           <div class="mn-dish">
-            <p class="mn-name">Champignon d’Automne</p>
-            <p class="mn-desc">Farce Champignon, Ragoût de Champignon au Café, Sauce Cognac et Châtaigne</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Gluten · Lactose · Soja</p>
+            <p class="mn-name">Topinambours Confits</p>
+            <p class="mn-desc">Praliné, Thé Grillé</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Fruits à coque</p>
           </div>
           <div class="mn-dish">
-            <p class="mn-name">Emulsion au Champignon et Café</p>
-            <p class="mn-desc">Sobacha Grillé</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Soja</p>
+            <p class="mn-name">Infusion de Topinambour</p>
+            <p class="mn-desc">Hojicha</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose</p>
           </div>
         </section>
         <section class="mn-sec">
           <h3 class="mn-title">Séquence corsée</h3>
           <div class="mn-dish">
-            <p class="mn-name">Seiche</p>
-            <p class="mn-desc">Lard Affiné, Bouillon de Seiche et Kombu Rôti</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Sulfites · Crustacés · Œufs · Soja</p>
+            <p class="mn-name">Langoustines à la Flamme</p>
+            <p class="mn-desc">Ssamjang, Socarrat</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Crustacés · Sésame</p>
           </div>
           <div class="mn-dish">
-            <p class="mn-name">Le Boeuf de Romain Leboeuf</p>
-            <p class="mn-desc">Jus aux 3 Poivres, Cresson et ‘Kosho’ de Clémentine</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Sulfites · Soja</p>
+            <p class="mn-name">Boeuf de Romain Leboeuf</p>
+            <p class="mn-desc">3 Poivres, Kosho de Clémentine</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Sulfites</p>
           </div>
           <div class="mn-dish">
-            <p class="mn-name">“Grattons” de Boeuf</p>
-            <p class="mn-desc">Consommé de Boeuf et Condiment Kimchi</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Sulfites · Soja</p>
+            <p class="mn-name">Grattons de Boeuf</p>
+            <p class="mn-desc">Consommé, Kimchi</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Sulfites</p>
           </div>
         </section>
         <section class="mn-sec">
           <h3 class="mn-title">Séquence fruitée</h3>
           <div class="mn-dish">
             <p class="mn-name">Sudachi</p>
-            <p class="mn-desc">Pomme Verte, Laitue de Mer et Voile de Lait</p>
+            <p class="mn-desc">Pomme Verte, Laitue de Mer</p>
             <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose</p>
           </div>
           <div class="mn-dish">
             <p class="mn-name">Crème Aigrelette</p>
-            <p class="mn-desc">Crémeux Sudachi et Mélisse</p>
+            <p class="mn-desc">Sudachi, Mélisse</p>
             <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Lactose · Œufs</p>
           </div>
         </section>
         <section class="mn-sec">
           <h3 class="mn-title">Séquence gourmande</h3>
           <div class="mn-dish">
-            <p class="mn-name">Ganache au Chocolat Fumé Tiède</p>
-            <p class="mn-desc">Crémeux Caramel, Miso Blond et Croustillant à l’Epeautre Soufflé et Malt Chocolat</p>
+            <p class="mn-name">Ganache au Chocolat Fumé</p>
+            <p class="mn-desc">Caramel, Miso Blond</p>
             <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Gluten · Lactose · Œufs</p>
           </div>
           <div class="mn-dish">
             <p class="mn-name">Glace Vanille Grillée</p>
-            <p class="mn-desc">Sirop Malt Chocolat</p>
-            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Gluten · Lactose · Soja</p>
+            <p class="mn-desc">Malt Chocolat</p>
+            <p class="mn-allergens"><span class="sr-only">Allergènes : </span>Gluten · Lactose</p>
           </div>
         </section>
         <section class="mn-prices">
@@ -1149,7 +1253,7 @@ function gtag_report_conversion(url) {
             <p class="mn-line"><span>5 séquences</span><span>55&nbsp;€</span></p>
           </div>
         </section>
-        <p class="mn-note">Allergènes indiqués sous chaque plat. N’hésitez pas à nous signaler toute allergie ou intolérance.<br>Vins à partir de 32&nbsp;€ la bouteille · Eau minérale Abatilles 75&nbsp;cl 5,5&nbsp;€ · Jus Alain Milliat 20&nbsp;cl à partir de 6,5&nbsp;€<br>Viande bovine d’origine France · Tous nos plats sont faits maison · Prix nets TTC, service compris · La maison n’accepte pas les chèques<br>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+        <p class="mn-note">Allergènes indiqués sous chaque plat&nbsp;; la liste détaillée est disponible sur demande. Nous vous remercions de nous signaler toute allergie ou intolérance.<br>Viande bovine d’origine France · Prix nets TTC, service compris<br>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
         <p class="mn-actions"><button type="button" class="carte-link" data-tab="vins">Voir la carte des vins</button><a class="carte-link" href="assets/menu-jacqueline.pdf" target="_blank" rel="noopener">Menu en PDF</a></p>
       </div>
       <div class="carte-panel" role="tabpanel" id="panel-vins" aria-labelledby="tab-vins" hidden>
@@ -1164,7 +1268,6 @@ function gtag_report_conversion(url) {
           <a class="vn-chip" href="#vins-californie" data-target="vins-californie">Californie</a>
           <a class="vn-chip" href="#vins-doux-et-moelleux" data-target="vins-doux-et-moelleux">Doux &amp; moelleux</a>
           <a class="vn-chip" href="#vins-sans-alcool" data-target="vins-sans-alcool">Sans alcool</a>
-          <a class="vn-chip" href="#vins-cocktail" data-target="vins-cocktail">Cocktail</a>
         </nav>
         <p class="vn-intro">Prix en euros, à la bouteille.</p>
         <section class="vn-sec" id="vins-champagnes">
@@ -1203,21 +1306,21 @@ function gtag_report_conversion(url) {
           <h3 class="vn-title">Les blancs</h3>
           <p class="vn-reg">Alsace</p>
           <ul class="vn-list">
-            <li class="vn-item"><span class="vn-name">Mélanie Pfister, “Mel”</span><span class="vn-price">59</span><span class="vn-desc">Riesling, muscat, pinot gris, gewurztraminer. AOC Alsace 2024</span></li>
+            <li class="vn-item"><span class="vn-name">Mélanie Pfister, “Mel”</span><span class="vn-price">59</span><span class="vn-desc">Riesling, muscat, pinot gris, gewurztraminer. AOC Alsace</span></li>
             <li class="vn-item"><span class="vn-name">Mélanie Pfister, “Engelberg”</span><span class="vn-price">92</span><span class="vn-desc">Grand Cru Riesling. AOC Alsace 2020</span></li>
           </ul>
           <p class="vn-reg">Loire</p>
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Hervé Villemade, “Cheverny”</span><span class="vn-price">36</span><span class="vn-desc">Sauvignon, chardonnay. 2025</span></li>
             <li class="vn-item"><span class="vn-name">Domaine Landron, “Amphibolite”</span><span class="vn-price">42</span><span class="vn-desc">Melon de bourgogne. AOC Muscadet Sèvre et Maine 2024</span></li>
-            <li class="vn-item"><span class="vn-name">Terra Vita Vinum, “Terre de 3”</span><span class="vn-price">50</span><span class="vn-desc">Version libre. Chenin. AOC Anjou 2022</span></li>
+            <li class="vn-item"><span class="vn-name">Terra Vita Vinum, “Terre de 3”</span><span class="vn-price">50</span><span class="vn-desc">Version libre. Chenin. AOC Anjou 2024</span></li>
             <li class="vn-item"><span class="vn-name">Terra Vita Vinum, “Pavillon”</span><span class="vn-price">105</span><span class="vn-desc">Chenin. AOC Anjou 2021</span></li>
             <li class="vn-item"><span class="vn-name">Château de Plaisance, “Savennières”</span><span class="vn-price">98</span><span class="vn-desc">Chenin. AOC Savennières 2024</span></li>
-            <li class="vn-item"><span class="vn-name">Belargus, “Quarts”</span><span class="vn-price">165</span><span class="vn-desc">Chenin. AOC Anjou 2021</span></li>
+            <li class="vn-item"><span class="vn-name">Belargus, “Quarts”</span><span class="vn-price">165</span><span class="vn-desc">Chenin. AOC Anjou 2020</span></li>
           </ul>
           <p class="vn-reg">Bourgogne</p>
           <ul class="vn-list">
-            <li class="vn-item"><span class="vn-name">Fanny Sabre, “Bourgogne Blanc”</span><span class="vn-price">64</span><span class="vn-desc">Chardonnay. AOC Bourgogne 2022</span></li>
+            <li class="vn-item"><span class="vn-name">Fanny Sabre, “Bourgogne Blanc”</span><span class="vn-price">64</span><span class="vn-desc">Chardonnay. AOC Bourgogne 2024</span></li>
             <li class="vn-item"><span class="vn-name">Fanny Sabre, “Beaune les Prévolles”</span><span class="vn-price">112</span><span class="vn-desc">Chardonnay. AOC Beaune 2022</span></li>
             <li class="vn-item"><span class="vn-name">Fanny Sabre, “Beaune Clos des Renardes”</span><span class="vn-price">108</span><span class="vn-desc">Chardonnay. AOC Beaune 2021</span></li>
             <li class="vn-item"><span class="vn-name">Fanny Sabre, “Meursault Limozin”</span><span class="vn-price">160</span><span class="vn-desc">Chardonnay. AOC Meursault 2021</span></li>
@@ -1229,7 +1332,6 @@ function gtag_report_conversion(url) {
             <li class="vn-item"><span class="vn-name">Domaine Matrot, “Meursault Blagny 1er Cru”</span><span class="vn-price">228</span><span class="vn-desc">Chardonnay. AOC Meursault 1er Cru 2022</span></li>
             <li class="vn-item"><span class="vn-name">Domaine Matrot, “Meursault Perrières 1er Cru”</span><span class="vn-price">256</span><span class="vn-desc">Chardonnay. AOC Meursault 1er Cru 2023</span></li>
             <li class="vn-item"><span class="vn-name">Domaine Matrot, “Puligny-Montrachet 1er Cru Chalumeaux”</span><span class="vn-price">228</span><span class="vn-desc">Chardonnay. AOC Puligny-Montrachet 1er Cru 2023</span></li>
-            <li class="vn-item"><span class="vn-name">Domaine de Montille, “Puligny-Montrachet 1er Cru les Folatières”</span><span class="vn-price">265</span><span class="vn-desc">Chardonnay. AOC Puligny-Montrachet 1er Cru 2022</span></li>
             <li class="vn-item"><span class="vn-name">Domaine de Montille, “Corton-Charlemagne Grand Cru”</span><span class="vn-price">375</span><span class="vn-desc">Chardonnay. AOC Corton Grand Cru 2022</span></li>
           </ul>
           <p class="vn-reg">Mâconnais</p>
@@ -1277,7 +1379,7 @@ function gtag_report_conversion(url) {
           <p class="vn-reg">Alsace</p>
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Mélanie Pfister, “Weg”</span><span class="vn-price">56</span><span class="vn-desc">Pinot noir. AOC Alsace. 2025</span></li>
-            <li class="vn-item"><span class="vn-name">Mélanie Pfister, “Hüt”</span><span class="vn-price">88</span><span class="vn-desc">Pinot noir. AOC Alsace. 2023</span></li>
+            <li class="vn-item"><span class="vn-name">Mélanie Pfister, “Hüt”</span><span class="vn-price">88</span><span class="vn-desc">Pinot noir. AOC Alsace. 2024</span></li>
           </ul>
           <p class="vn-reg">Anjou Noir</p>
           <ul class="vn-list">
@@ -1291,11 +1393,13 @@ function gtag_report_conversion(url) {
           <p class="vn-reg">Côte Roannaise</p>
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Reniteo, “Pourpre”</span><span class="vn-price">36</span><span class="vn-desc">Gamay saint-romain, gamay de bouze. AOC Côte roannaise 2025</span></li>
+            <li class="vn-item"><span class="vn-name">Reniteo, “Liger le Fleuve”</span><span class="vn-price">40</span><span class="vn-desc">Gamay saint-romain. AOC Côte roannaise 2024</span></li>
             <li class="vn-item"><span class="vn-name">Reniteo, “La Part des Lionnes”</span><span class="vn-price">66</span><span class="vn-desc">Gamay saint-romain. AOC Côte roannaise 2024</span></li>
           </ul>
           <p class="vn-reg">Bourgogne</p>
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Aurore Bachelet, “Maranges”</span><span class="vn-price">60</span><span class="vn-desc">Pinot noir. AOC Maranges 2024</span></li>
+            <li class="vn-item"><span class="vn-name">Fanny Sabre, “Bourgogne”</span><span class="vn-price">64</span><span class="vn-desc">Pinot noir. AOC Bourgogne 2025</span></li>
             <li class="vn-item"><span class="vn-name">Fanny Sabre, “Pommard”</span><span class="vn-price">125</span><span class="vn-desc">Pinot noir. AOC Pommard 2022</span></li>
             <li class="vn-item"><span class="vn-name">Fanny Sabre, “Beaune 1er Cru les Chouacheux”</span><span class="vn-price">135</span><span class="vn-desc">Pinot noir. AOC Beaune 1er cru 2019</span></li>
             <li class="vn-item"><span class="vn-name">Antoine Lienhardt, “Emphase”</span><span class="vn-price">125</span><span class="vn-desc">Pinot noir. AOC Côte de Nuits Villages 2023</span></li>
@@ -1308,13 +1412,11 @@ function gtag_report_conversion(url) {
             <li class="vn-item"><span class="vn-name">Méo-Camuzet, “Gevrey-Chambertin”</span><span class="vn-price">195</span><span class="vn-desc">Pinot noir. AOC Gevrey-Chambertin 2022</span></li>
             <li class="vn-item"><span class="vn-name">Méo-Camuzet, “Clos de Vougeot Grand Cru”</span><span class="vn-price">395</span><span class="vn-desc">Pinot noir. AOC Clos de Vougeot Grand Cru 2022</span></li>
             <li class="vn-item"><span class="vn-name">Les Vignes du Mayne, “Les Crays”</span><span class="vn-price">86</span><span class="vn-desc">Pinot noir. Bourgogne rouge 2022</span></li>
-            <li class="vn-item"><span class="vn-name">Les Vignes du Mayne, “Auguste”</span><span class="vn-price">112</span><span class="vn-desc">Pinot fin. Bourgogne rouge 2022</span></li>
           </ul>
           <p class="vn-reg">Beaujolais</p>
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Thibault Liger-Belair, “Moulin-à-Vent Champ de Cour”</span><span class="vn-price">76</span><span class="vn-desc">Gamay. AOC Moulin-à-Vent 2018</span></li>
             <li class="vn-item"><span class="vn-name">Mee Godard, “Morgon Côte de Py”</span><span class="vn-price">78</span><span class="vn-desc">Gamay. AOC Morgon 2022</span></li>
-            <li class="vn-item"><span class="vn-name">Thillardon, “Chénas les Belmonts”</span><span class="vn-price">68</span><span class="vn-desc">Gamay. AOC Chénas 2023</span></li>
           </ul>
           <p class="vn-reg">Jura</p>
           <ul class="vn-list">
@@ -1326,8 +1428,7 @@ function gtag_report_conversion(url) {
           <p class="vn-reg">Rhône</p>
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Mas de Libian, “Bout Zan”</span><span class="vn-price">32</span><span class="vn-desc">Grenache, syrah. AOC Côtes-du-Rhône 2024</span></li>
-            <li class="vn-item"><span class="vn-name">Domaine des Bruyères, “Crozes-Hermitage les Croix Vieilles Vignes”</span><span class="vn-price">78</span><span class="vn-desc">Syrah. AOC Crozes-Hermitage 2020</span></li>
-            <li class="vn-item"><span class="vn-name">Domaine des Bruyères, “Saint-Joseph”</span><span class="vn-price">72</span><span class="vn-desc">Syrah. AOC Saint-Joseph 2023</span></li>
+            <li class="vn-item"><span class="vn-name">Domaine des Bruyères, “Crozes-Hermitage Georges”</span><span class="vn-price">58</span><span class="vn-desc">Syrah. AOC Crozes-Hermitage 2021</span></li>
             <li class="vn-item"><span class="vn-name">Alain Voge, “Cornas les Chailles”</span><span class="vn-price">105</span><span class="vn-desc">Syrah. AOC Cornas 2022</span></li>
             <li class="vn-item"><span class="vn-name">Matthieu Barret, “Cornas Brise Cailloux”</span><span class="vn-price">98</span><span class="vn-desc">Syrah. AOC Cornas 2022</span></li>
             <li class="vn-item"><span class="vn-name">Matthieu Barret, “Cornas Billes Noires”</span><span class="vn-price">148</span><span class="vn-desc">Syrah. AOC Cornas 2020</span></li>
@@ -1363,8 +1464,6 @@ function gtag_report_conversion(url) {
         <section class="vn-sec" id="vins-italie">
           <h3 class="vn-title">Italie</h3>
           <ul class="vn-list">
-            <li class="vn-item"><span class="vn-name">Foradori, “Fontanasanta (blanc)”</span><span class="vn-price">58</span><span class="vn-desc">Manzoni bianco. Vigneti delle Dolomiti IGT (Trentin-Haut-Adige) 2021</span></li>
-            <li class="vn-item"><span class="vn-name">Foradori, “Nosiola (blanc)”</span><span class="vn-price">85</span><span class="vn-desc">Nosiola. Vigneti delle Dolomiti IGT (Trentin-Haut-Adige) 2021</span></li>
             <li class="vn-item"><span class="vn-name">Foradori, “Granato”</span><span class="vn-price">165</span><span class="vn-desc">Teroldego. Vigneti delle Dolomiti IGT (Trentin-Haut-Adige) 2019</span></li>
             <li class="vn-item"><span class="vn-name">Luciano Sandrone, “Barbera d'Alba”</span><span class="vn-price">74</span><span class="vn-desc">Barbera. DOC Barbera d'Alba (Piémont) 2023</span></li>
             <li class="vn-item"><span class="vn-name">Cascina Fontana, “Barolo”</span><span class="vn-price">185</span><span class="vn-desc">Nebbiolo. DOCG Barolo (Piémont) 2018</span></li>
@@ -1378,7 +1477,6 @@ function gtag_report_conversion(url) {
           <ul class="vn-list">
             <li class="vn-item"><span class="vn-name">Racines (Maison de Montille), “Santa Rita Hills Chardonnay”</span><span class="vn-price">115</span><span class="vn-desc">2022</span></li>
             <li class="vn-item"><span class="vn-name">Racines (Maison de Montille), “Sanford &amp; Benedict Vineyards Chardonnay”</span><span class="vn-price">175</span><span class="vn-desc">2022</span></li>
-            <li class="vn-item"><span class="vn-name">Racines (Maison de Montille), “Santa Rita Hills Pinot Noir”</span><span class="vn-price">115</span><span class="vn-desc">2022</span></li>
             <li class="vn-item"><span class="vn-name">Racines (Maison de Montille), “La Rinconada Vineyards Pinot Noir”</span><span class="vn-price">175</span><span class="vn-desc">2022</span></li>
             <li class="vn-item"><span class="vn-name">Littorai (Ted Lemon), “Roman Vineyard Anderson Valley”</span><span class="vn-price">220</span><span class="vn-desc">2023</span></li>
           </ul>
@@ -1390,7 +1488,6 @@ function gtag_report_conversion(url) {
             <li class="vn-item"><span class="vn-name">Belargus, “Layon”</span><span class="vn-price">85</span><span class="vn-desc">Chenin - Coteaux du Layon 75 cl 2022</span></li>
             <li class="vn-item"><span class="vn-name">Belargus, “Rouères”</span><span class="vn-price">148</span><span class="vn-desc">Chenin - Quarts-de-Chaume Grand Cru 37,5 cl 2018</span></li>
             <li class="vn-item"><span class="vn-name">Domaine de la Bongran, “Cuvée Levroutée”</span><span class="vn-price">95</span><span class="vn-desc">Chardonnay. AOC Viré-Clessé 2017</span></li>
-            <li class="vn-item"><span class="vn-name">Domaine des Bruyères, “Very Delicious Nectar”</span><span class="vn-price">55</span><span class="vn-desc">Syrah. VDN. Vin de France (Rhône) 50 cl 2021</span></li>
             <li class="vn-item"><span class="vn-name">Olivier Pithon, “Vitriol”</span><span class="vn-price">55</span><span class="vn-desc">Grenache noir. VDN. IGP Côtes Catalanes 50 cl 2022</span></li>
             <li class="vn-item"><span class="vn-name">Massa Vecchia, “Passito”</span><span class="vn-price">125</span><span class="vn-desc">Aleatico. Passito di Toscana IGT 38 cl 2016</span></li>
           </ul>
@@ -1415,12 +1512,6 @@ function gtag_report_conversion(url) {
             <li class="vn-item"><span class="vn-name">Canopée</span><span class="vn-price">10 / 36</span><span class="vn-desc">Thé vert sencha bio · feuilles de figuier du jardin</span></li>
             <li class="vn-item"><span class="vn-name">L'Arrieulat</span><span class="vn-price">14 / 48</span><span class="vn-desc">Thé jaune des Pyrénées · cascara de L'Arbre à Café</span></li>
             <li class="vn-item"><span class="vn-name">Douze</span><span class="vn-price">10 / 36</span><span class="vn-desc">Apéritif infusé à la poire &amp; à l'anis étoilé</span></li>
-          </ul>
-        </section>
-        <section class="vn-sec" id="vins-cocktail">
-          <h3 class="vn-title">Cocktail signature</h3>
-          <ul class="vn-list">
-            <li class="vn-item"><span class="vn-name">L'Automnale</span><span class="vn-price">16</span><span class="vn-desc">Calvados AOC 6 ans · miel · citron · prune · shiso · Douze</span></li>
           </ul>
         </section>
         <p class="vn-evin">L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Prix nets en euros, service compris.</p>
@@ -2138,6 +2229,137 @@ function gtag_report_conversion(url) {
   const h = location.hash.replace("#", "");
   if(h === "carte" || h === "menu") open("menu");
   else if(h === "vins") open("vins");
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var links = Array.prototype.slice.call(document.querySelectorAll(".pr-link"));
+  if(!links.length) return;
+  // the preview photographs: drawn at random from the house pictures, a new set on each visit
+  var pool = ["galerie-02","galerie-03","galerie-04","galerie-07","galerie-08","galerie-09","galerie-10","galerie-11","salle-banquette","facade","chef","hero-salle-m-s"];
+  for(var i = pool.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  var webp = (function(){ try{ return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; }catch(e){ return false; } })();
+  links.forEach(function(a, n){
+    var img = a.querySelector(".pr-card-img img"), f = pool[n % pool.length];
+    var name = /-s$/.test(f) ? f : f + "-s";
+    img.src = "assets/img/" + name + (webp ? ".webp" : ".jpg");
+  });
+
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  // desktop: the card follows the pointer, gently tilted
+  links.forEach(function(a, n){
+    var card = a.querySelector(".pr-card"), raf = 0, mx = 0, my = 0;
+    card.style.setProperty("--pr", (n % 2 ? 2.2 : -2.2) + "deg");
+    function place(){
+      raf = 0;
+      var w = card.offsetWidth, h = card.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      var x = mx + 28, y = my - h * .55;
+      if(x + w > vw - 16) x = mx - w - 28;
+      y = Math.max(16, Math.min(vh - h - 16, y));
+      card.style.setProperty("--px", x + "px"); card.style.setProperty("--py", y + "px");
+    }
+    a.addEventListener("mousemove", function(e){ if(!fine.matches) return; mx = e.clientX; my = e.clientY; if(!raf) raf = requestAnimationFrame(place); });
+    a.addEventListener("mouseenter", function(e){ if(!fine.matches) return; mx = e.clientX; my = e.clientY; place(); a.classList.add("is-hover"); });
+    a.addEventListener("mouseleave", function(){ a.classList.remove("is-hover"); });
+  });
+  window.addEventListener("scroll", function(){ links.forEach(function(a){ a.classList.remove("is-hover"); }); }, { passive:true });
+
+  // touch: the title closest to the middle of the screen opens its preview
+  var tick = 0;
+  function near(){
+    tick = 0;
+    if(fine.matches) return;
+    var mid = window.innerHeight * .45, best = null, bd = Infinity;
+    links.forEach(function(a){
+      var r = a.querySelector(".pr-pub").getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+      if(r.bottom > 0 && r.top < window.innerHeight && d < bd){ bd = d; best = a; }
+    });
+    if(bd > window.innerHeight * .3) best = null;
+    links.forEach(function(a){ a.classList.toggle("is-near", a === best); });
+  }
+  window.addEventListener("scroll", function(){ if(!tick) tick = requestAnimationFrame(near); }, { passive:true });
+  near();
+})();
+</script>
+
+<!-- bon cadeau: a discreet card after some reading, once; closed, it stays closed for two weeks -->
+<aside class="gp" id="gp" role="dialog" aria-labelledby="gp-t" aria-hidden="true">
+  <button type="button" class="gp-x" data-gp-close aria-label="Fermer">&times;</button>
+  <div class="gp-img"><picture><source srcset="assets/img/galerie-06-s.webp" type="image/webp"><img src="assets/img/galerie-06-s.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></picture></div>
+  <div class="gp-body">
+    <p class="gp-k label">Bon cadeau</p>
+    <p class="gp-t" id="gp-t">Offrir une table chez Jacqueline</p>
+    <p class="gp-x2">Le menu en séquences de Gustave Migdal, à offrir en bon cadeau. Disponible en ligne.</p>
+    <div class="gp-b">
+      <a class="pill pill--wine label" href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_45e90ce2-3bd6-40c4-be2a-33f731c5031b&amp;language=fr&amp;primary-color=8b251d" target="_blank" rel="noopener" data-gp-go>Offrir un bon cadeau</a>
+      <button type="button" class="gp-later label" data-gp-close>Plus tard</button>
+    </div>
+  </div>
+</aside>
+<style>
+  .gp{position:fixed;z-index:260;left:var(--gutter);right:var(--gutter);bottom:calc(.9rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:6.2rem 1fr;background:var(--papier);color:var(--encre);box-shadow:0 26px 60px -20px rgba(20,13,11,.55);opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:opacity .5s ease, transform .8s var(--ease), visibility 0s .8s;}
+  .gp.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease, transform .8s var(--ease), visibility 0s 0s;}
+  .gp-img{position:relative;overflow:hidden;background:#d8cfc2;}
+  .gp-img picture,.gp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .gp-body{padding:1.15rem 1.15rem 1.05rem;}
+  .gp-k{color:var(--bourgogne);font-size:.62rem;}
+  .gp-t{font-family:'Newsreader', serif;font-style:italic;font-size:1.25rem;line-height:1.2;margin:.35rem 2rem .45rem 0;}
+  .gp-x2{font-size:.9rem;line-height:1.45;color:var(--gris);}
+  .gp-b{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.1rem;margin-top:.9rem;}
+  .gp-b .pill{padding:.7rem 1.1rem;font-size:.64rem;}
+  .gp-later{background:none;border:none;border-bottom:1px solid rgba(43,33,30,.25);padding:0 0 2px;cursor:pointer;font-size:.6rem;color:var(--gris);}
+  .gp-x{position:absolute;top:.35rem;right:.5rem;width:2.2rem;height:2.2rem;background:none;border:none;font-size:1.5rem;line-height:1;color:var(--encre);cursor:pointer;z-index:1;}
+  .gp-on .book-bar{transform:translateY(calc(100% + 2rem)) !important;}
+  @media (max-width: 760px){ .gp-t{font-size:1.15rem;} .gp-x2{font-size:.86rem;} .gp-body{padding:1rem 1rem .95rem;} }
+  @media (max-width: 380px){ .gp{grid-template-columns:1fr;} .gp-img{display:none;} }
+  @media (min-width: 761px){
+    .gp{left:auto;right:1.75rem;bottom:1.75rem;width:25rem;grid-template-columns:8.5rem 1fr;}
+    .gp-body{padding:1.5rem 1.4rem 1.3rem;}
+    .gp-t{font-size:1.4rem;}
+  }
+  @media (prefers-reduced-motion: reduce){ .gp{transition:opacity .3s ease, visibility 0s .3s;transform:none;} .gp.is-on{transition:opacity .3s ease;} }
+</style>
+<script>
+(function(){
+  "use strict";
+  var KEY = "jacqueline-gift", box = document.getElementById("gp");
+  if(!box) return;
+  function get(){ try{ return parseInt(localStorage.getItem(KEY), 10) || 0; }catch(e){ return 0; } }
+  function set(days){ try{ localStorage.setItem(KEY, String(Date.now() + days * 864e5)); }catch(e){} }
+  var shown = get() > Date.now(), timer = 0;
+  function busy(){
+    var d = document.documentElement, b = document.body, ck = document.getElementById("ckb"), carte = document.getElementById("carte");
+    return d.classList.contains("is-loading") || b.classList.contains("nav-open") || d.classList.contains("nav-open") ||
+      (ck && !ck.hidden) || (carte && carte.classList.contains("is-open"));
+  }
+  function show(){
+    if(shown || busy()) return;
+    shown = true;
+    box.classList.add("is-on"); box.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("gp-on");
+    window.removeEventListener("scroll", check);
+  }
+  function hide(days){
+    box.classList.remove("is-on"); box.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("gp-on");
+    set(days);
+  }
+  function check(){
+    if(shown) return;
+    var doc = document.documentElement, depth = (window.scrollY + window.innerHeight) / doc.scrollHeight;
+    // after real reading: past the first screens, a third of the page or more
+    if(window.scrollY > window.innerHeight * 1.4 && depth > .35){
+      clearTimeout(timer); timer = setTimeout(show, 700);
+    }
+  }
+  if(!shown) window.addEventListener("scroll", check, { passive:true });
+  box.addEventListener("click", function(e){
+    if(e.target.closest("[data-gp-close]")) hide(14);
+    else if(e.target.closest("[data-gp-go]")) hide(60);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && box.classList.contains("is-on")) hide(14); });
 })();
 </script>
 
