@@ -632,22 +632,23 @@ function gtag_report_conversion(url) {
   .pr-item{border-bottom:1px solid rgba(74,22,19,.16);}
   .pr-link{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:clamp(1.8rem, 4.5vw, 3.2rem) 0;text-decoration:none;color:var(--encre);}
   .pr-meta{color:var(--bourgogne);}
-  .pr-pub{font-family:'Newsreader', serif;font-weight:300;font-size:clamp(2.3rem, 8.4vw, 6.4rem);line-height:1;letter-spacing:-.02em;transition:color .5s ease, letter-spacing .9s var(--ease), opacity .5s ease;}
+  .pr-pub{font-family:'Newsreader', serif;font-weight:300;font-size:clamp(2.3rem, 8.4vw, 6.4rem);line-height:1;letter-spacing:-.02em;transition:color .5s ease, opacity .5s ease;}
   .pr-title{font-family:'Newsreader', serif;font-style:italic;font-size:clamp(.98rem, 1.5vw, 1.15rem);line-height:1.4;color:var(--gris);max-width:34rem;}
   .pr-list:hover .pr-pub{opacity:.32;}
-  .pr-list .pr-link:hover .pr-pub,.pr-list .pr-link:focus-visible .pr-pub{opacity:1;color:var(--bourgogne);font-style:italic;letter-spacing:-.01em;}
+  .pr-list .pr-link:hover .pr-pub,.pr-list .pr-link:focus-visible .pr-pub{opacity:1;color:var(--bourgogne);}
   .pr-link:focus-visible{outline:1px solid var(--bourgogne);outline-offset:-1px;}
 
   /* the preview: a small newspaper page — masthead, photograph, headline, columns */
-  .pr-card{display:block;width:17.5rem;background:#fbf8f2;color:var(--encre);box-shadow:0 30px 60px -24px rgba(36,26,23,.45);text-align:left;pointer-events:none;}
-  .pr-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.8rem .95rem .65rem;border-bottom:1px solid var(--encre);}
+  .pr-card{display:block;width:24rem;background:#fbf8f2;color:var(--encre);text-align:left;pointer-events:none;}
+  .pr-card-head{display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:.6rem;padding:.8rem .95rem .65rem;border-bottom:1px solid var(--encre);}
   .pr-cat{overflow:hidden;text-overflow:ellipsis;min-width:0;font-family:'Belleza', sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);white-space:nowrap;}
   .pr-logo{font-size:1rem;line-height:1;white-space:nowrap;}
   .pr-logo--tribune{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:.92rem;letter-spacing:-.01em;}
   .pr-logo--hardis{font-family:'Belleza', sans-serif;font-size:.86rem;letter-spacing:.3em;text-transform:uppercase;}
+  .pr-logo-img{display:block;height:1.55rem;width:auto;}
   .pr-logo--bonbon{font-family:'Newsreader', serif;font-style:italic;font-weight:500;font-size:1.12rem;letter-spacing:-.02em;}
   .pr-logo--yonder{font-family:'Helvetica Neue', Arial, sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;}
-  .pr-card-img{display:block;aspect-ratio:16 / 10.5;overflow:hidden;background:#d8cfc2;}
+  .pr-card-img{display:block;aspect-ratio:4 / 3.4;overflow:hidden;background:#d8cfc2;}
   .pr-card-img img{width:100%;height:100%;object-fit:cover;}
   .pr-card-body{display:block;padding:.75rem .95rem 1rem;}
   .pr-card-title{display:block;font-family:'Newsreader', serif;font-size:.98rem;line-height:1.25;margin-bottom:.7rem;}
@@ -657,14 +658,14 @@ function gtag_report_conversion(url) {
 
   /* desktop: the card floats beside the pointer */
   @media (hover: hover) and (pointer: fine){
-    .pr-card{position:fixed;left:0;top:0;z-index:40;opacity:0;visibility:hidden;transform:translate3d(var(--px,0), var(--py,0), 0) rotate(var(--pr,0deg)) scale(.92);transition:opacity .35s ease, visibility 0s .35s, transform .5s var(--ease);}
-    .pr-link.is-hover .pr-card{opacity:1;visibility:visible;transform:translate3d(var(--px,0), var(--py,0), 0) rotate(var(--pr,0deg)) scale(1);transition:opacity .35s ease, visibility 0s 0s, transform .5s var(--ease);}
+    .pr-card{position:fixed;left:0;top:0;z-index:40;opacity:0;visibility:hidden;transform:translate3d(var(--px,0), var(--py,0), 0) scale(.97);transition:opacity .35s ease, visibility 0s .35s, transform .5s var(--ease);}
+    .pr-link.is-hover .pr-card{opacity:1;visibility:visible;transform:translate3d(var(--px,0), var(--py,0), 0);transition:opacity .35s ease, visibility 0s 0s, transform .5s var(--ease);}
   }
   /* touch: the title nearest the middle of the screen opens its preview */
   @media not all and (hover: hover) and (pointer: fine){
-    .pr-card{width:min(17.5rem, 78vw);max-height:0;overflow:hidden;opacity:0;margin-top:0;box-shadow:none;transition:max-height .9s var(--ease), opacity .6s ease, margin .9s var(--ease), box-shadow .6s ease;}
-    .pr-link.is-near .pr-card{max-height:26rem;opacity:1;margin-top:1.2rem;box-shadow:0 24px 44px -22px rgba(36,26,23,.42);}
-    .pr-link.is-near .pr-pub{color:var(--bourgogne);font-style:italic;}
+    .pr-card{width:min(22rem, 86vw);max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .9s var(--ease), opacity .6s ease, margin .9s var(--ease);}
+    .pr-link.is-near .pr-card{max-height:36rem;opacity:1;margin-top:1.2rem;}
+    .pr-link.is-near .pr-pub{color:var(--bourgogne);}
   }
   @media (prefers-reduced-motion: reduce){ .pr-card,.pr-pub{transition:none !important;} }
 
@@ -1084,7 +1085,7 @@ function gtag_report_conversion(url) {
           <span class="pr-pub">Le Bonbon</span>
           <span class="pr-title">Nouveaux restaurants&nbsp;: les coups de cœur de décembre à Paris</span>
           <span class="pr-card" aria-hidden="true">
-            <span class="pr-card-head"><span class="pr-logo pr-logo--bonbon">Le Bonbon</span><span class="pr-cat">Décembre 2026</span></span>
+            <span class="pr-card-head"><img class="pr-logo-img" src="assets/img/presse-le-bonbon.png" alt="Le Bonbon" width="252" height="80"><span class="pr-cat">Décembre 2026</span></span>
             <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
             <span class="pr-card-body"><span class="pr-card-title">Nouveaux restaurants&nbsp;: les coups de cœur de décembre à Paris</span><i></i><i></i><i></i></span>
           </span>
@@ -2251,7 +2252,6 @@ function gtag_report_conversion(url) {
   // desktop: the card follows the pointer, gently tilted
   links.forEach(function(a, n){
     var card = a.querySelector(".pr-card"), raf = 0, mx = 0, my = 0;
-    card.style.setProperty("--pr", (n % 2 ? 2.2 : -2.2) + "deg");
     function place(){
       raf = 0;
       var w = card.offsetWidth, h = card.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
@@ -2285,7 +2285,8 @@ function gtag_report_conversion(url) {
 </script>
 
 <!-- bon cadeau: a discreet card after some reading, once; closed, it stays closed for two weeks -->
-<aside class="gp" id="gp" role="dialog" aria-labelledby="gp-t" aria-hidden="true">
+<div class="gp-veil" id="gp-veil" aria-hidden="true"></div>
+<aside class="gp" id="gp" role="dialog" aria-modal="true" aria-labelledby="gp-t" aria-hidden="true">
   <button type="button" class="gp-x" data-gp-close aria-label="Fermer">&times;</button>
   <div class="gp-img"><picture><source srcset="assets/img/galerie-06-s.webp" type="image/webp"><img src="assets/img/galerie-06-s.jpg" alt="" width="640" height="960" loading="lazy" decoding="async"></picture></div>
   <div class="gp-body">
@@ -2299,27 +2300,23 @@ function gtag_report_conversion(url) {
   </div>
 </aside>
 <style>
-  .gp{position:fixed;z-index:260;left:var(--gutter);right:var(--gutter);bottom:calc(.9rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:6.2rem 1fr;background:var(--papier);color:var(--encre);box-shadow:0 26px 60px -20px rgba(20,13,11,.55);opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:opacity .5s ease, transform .8s var(--ease), visibility 0s .8s;}
-  .gp.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease, transform .8s var(--ease), visibility 0s 0s;}
-  .gp-img{position:relative;overflow:hidden;background:#d8cfc2;}
+  .gp-veil{position:fixed;inset:0;z-index:259;background:rgba(74,22,19,.9);opacity:0;visibility:hidden;transition:opacity .6s ease, visibility 0s .6s;}
+  .gp-on .gp-veil{opacity:1;visibility:visible;transition:opacity .6s ease, visibility 0s 0s;cursor:pointer;}
+  .gp{position:fixed;z-index:260;left:50%;top:50%;width:min(27rem, calc(100vw - 2 * var(--gutter)));max-height:calc(100svh - 2rem);overflow:auto;display:flex;flex-direction:column;background:var(--papier);color:var(--encre);text-align:center;opacity:0;visibility:hidden;transform:translate(-50%, calc(-50% + 1.5rem));transition:opacity .5s ease, transform .8s var(--ease), visibility 0s .8s;}
+  .gp.is-on{opacity:1;visibility:visible;transform:translate(-50%, -50%);transition:opacity .5s ease .1s, transform .8s var(--ease) .1s, visibility 0s 0s;}
+  .gp-img{position:relative;overflow:hidden;background:#d8cfc2;aspect-ratio:4 / 3;flex:none;}
   .gp-img picture,.gp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .gp-body{padding:1.15rem 1.15rem 1.05rem;}
-  .gp-k{color:var(--bourgogne);font-size:.62rem;}
-  .gp-t{font-family:'Newsreader', serif;font-style:italic;font-size:1.25rem;line-height:1.2;margin:.35rem 2rem .45rem 0;}
-  .gp-x2{font-size:.9rem;line-height:1.45;color:var(--gris);}
-  .gp-b{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.1rem;margin-top:.9rem;}
-  .gp-b .pill{padding:.7rem 1.1rem;font-size:.64rem;}
+  .gp-body{padding:1.6rem 1.5rem 1.5rem;}
+  .gp-k{color:var(--bourgogne);font-size:.64rem;}
+  .gp-t{font-family:'Newsreader', serif;font-style:italic;font-size:1.55rem;line-height:1.2;margin:.5rem 0 .6rem;}
+  .gp-x2{font-size:.95rem;line-height:1.5;color:var(--gris);max-width:21rem;margin-inline:auto;}
+  .gp-b{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-top:1.3rem;}
+  .gp-b .pill{padding:.85rem 1.5rem;font-size:.66rem;}
   .gp-later{background:none;border:none;border-bottom:1px solid rgba(43,33,30,.25);padding:0 0 2px;cursor:pointer;font-size:.6rem;color:var(--gris);}
-  .gp-x{position:absolute;top:.35rem;right:.5rem;width:2.2rem;height:2.2rem;background:none;border:none;font-size:1.5rem;line-height:1;color:var(--encre);cursor:pointer;z-index:1;}
+  .gp-x{position:absolute;top:.5rem;right:.5rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--papier);border:none;font-size:1.5rem;line-height:1;color:var(--encre);cursor:pointer;z-index:1;}
   .gp-on .book-bar{transform:translateY(calc(100% + 2rem)) !important;}
-  @media (max-width: 760px){ .gp-t{font-size:1.15rem;} .gp-x2{font-size:.86rem;} .gp-body{padding:1rem 1rem .95rem;} }
-  @media (max-width: 380px){ .gp{grid-template-columns:1fr;} .gp-img{display:none;} }
-  @media (min-width: 761px){
-    .gp{left:auto;right:1.75rem;bottom:1.75rem;width:25rem;grid-template-columns:8.5rem 1fr;}
-    .gp-body{padding:1.5rem 1.4rem 1.3rem;}
-    .gp-t{font-size:1.4rem;}
-  }
-  @media (prefers-reduced-motion: reduce){ .gp{transition:opacity .3s ease, visibility 0s .3s;transform:none;} .gp.is-on{transition:opacity .3s ease;} }
+  @media (max-height: 640px){ .gp-img{aspect-ratio:16 / 9;} }
+  @media (prefers-reduced-motion: reduce){ .gp,.gp.is-on{transition:opacity .3s ease, visibility 0s;transform:translate(-50%, -50%);} }
 </style>
 <script>
 (function(){
@@ -2339,6 +2336,7 @@ function gtag_report_conversion(url) {
     shown = true;
     box.classList.add("is-on"); box.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("gp-on");
+    var go = box.querySelector("[data-gp-go]"); if(go) setTimeout(function(){ try{ go.focus({ preventScroll:true }); }catch(e){} }, 400);
     window.removeEventListener("scroll", check);
   }
   function hide(days){
@@ -2355,6 +2353,7 @@ function gtag_report_conversion(url) {
     }
   }
   if(!shown) window.addEventListener("scroll", check, { passive:true });
+  document.getElementById("gp-veil").addEventListener("click", function(){ hide(14); });
   box.addEventListener("click", function(e){
     if(e.target.closest("[data-gp-close]")) hide(14);
     else if(e.target.closest("[data-gp-go]")) hide(60);
