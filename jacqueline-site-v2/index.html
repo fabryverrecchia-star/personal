@@ -209,11 +209,11 @@ function gtag_report_conversion(url) {
     display:flex;align-items:center;overflow:hidden;
     background:var(--bourgogne-deep);color:var(--ivoire-light);text-decoration:none;
   }
-  .gift-track{display:flex;flex:none;white-space:nowrap;animation:gift-loop 38s linear infinite;}
+  .gift-track{display:flex;flex:none;white-space:nowrap;animation:gift-loop 38s linear infinite;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
   .gift-track span{flex:none;padding-right:5rem;font-size:.66rem;}
-  .gift-bar:hover .gift-track{animation-play-state:paused;}
-  @keyframes gift-loop{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-  @media (prefers-reduced-motion: reduce){ .gift-track{animation:none;} }
+  @media (hover: hover) and (pointer: fine){ .gift-bar:hover .gift-track{animation-play-state:paused;} }
+  @keyframes gift-loop{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
+  @media (prefers-reduced-motion: reduce){ .gift-track{animation-duration:70s;} }
   .nav-open .gift-bar{visibility:hidden;}
   .header{
     position:fixed;
@@ -662,11 +662,10 @@ function gtag_report_conversion(url) {
     .pr-card{position:fixed;left:0;top:0;z-index:40;opacity:0;visibility:hidden;transform:translate3d(var(--px,0), var(--py,0), 0) scale(.97);transition:opacity .35s ease, visibility 0s .35s, transform .5s var(--ease);}
     .pr-link.is-hover .pr-card{opacity:1;visibility:visible;transform:translate3d(var(--px,0), var(--py,0), 0);transition:opacity .35s ease, visibility 0s 0s, transform .5s var(--ease);}
   }
-  /* touch: the title nearest the middle of the screen opens its preview */
+  /* touch: the preview sits under each title, fixed in the layout (no jump while scrolling) */
   @media not all and (hover: hover) and (pointer: fine){
-    .pr-card{width:min(22rem, 86vw);max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .9s var(--ease), opacity .6s ease, margin .9s var(--ease);}
-    .pr-link.is-near .pr-card{max-height:36rem;opacity:1;margin-top:1.2rem;}
-    .pr-link.is-near .pr-pub{color:var(--bourgogne);}
+    .pr-card{width:min(22rem, 86vw);margin-top:1.2rem;}
+    .pr-list:hover .pr-pub{opacity:1;}
   }
   @media (prefers-reduced-motion: reduce){ .pr-card,.pr-pub{transition:none !important;} }
 
@@ -2280,21 +2279,6 @@ function gtag_report_conversion(url) {
   });
   window.addEventListener("scroll", function(){ links.forEach(function(a){ a.classList.remove("is-hover"); }); }, { passive:true });
 
-  // touch: the title closest to the middle of the screen opens its preview
-  var tick = 0;
-  function near(){
-    tick = 0;
-    if(fine.matches) return;
-    var mid = window.innerHeight * .45, best = null, bd = Infinity;
-    links.forEach(function(a){
-      var r = a.querySelector(".pr-pub").getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
-      if(r.bottom > 0 && r.top < window.innerHeight && d < bd){ bd = d; best = a; }
-    });
-    if(bd > window.innerHeight * .3) best = null;
-    links.forEach(function(a){ a.classList.toggle("is-near", a === best); });
-  }
-  window.addEventListener("scroll", function(){ if(!tick) tick = requestAnimationFrame(near); }, { passive:true });
-  near();
 })();
 </script>
 
@@ -2346,7 +2330,9 @@ function gtag_report_conversion(url) {
       (ck && !ck.hidden) || (carte && carte.classList.contains("is-open"));
   }
   function show(){
-    if(shown || busy()) return;
+    if(shown) return;
+    // the page is not ready yet (opening curtain, menu or carte open): try again shortly
+    if(busy()){ clearTimeout(timer); timer = setTimeout(show, 400); return; }
     shown = true;
     box.classList.add("is-on"); box.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("gp-on");
@@ -2358,15 +2344,12 @@ function gtag_report_conversion(url) {
     document.documentElement.classList.remove("gp-on");
     set(days);
   }
-  function check(){
-    if(shown) return;
-    var doc = document.documentElement, depth = (window.scrollY + window.innerHeight) / doc.scrollHeight;
-    // after real reading: past the first screens, a third of the page or more
-    if(window.scrollY > window.innerHeight * 1.4 && depth > .35){
-      clearTimeout(timer); timer = setTimeout(show, 700);
-    }
+  // shown at the first scroll, or after 6 seconds on the page
+  function check(){ if(!shown && window.scrollY > 0) show(); }
+  if(!shown){
+    window.addEventListener("scroll", check, { passive:true });
+    setTimeout(show, 6000);
   }
-  if(!shown) window.addEventListener("scroll", check, { passive:true });
   document.getElementById("gp-veil").addEventListener("click", function(){ hide(14); });
   box.addEventListener("click", function(e){
     if(e.target.closest("[data-gp-close]")) hide(14);
