@@ -61,7 +61,7 @@ function gtag_report_conversion(url) {
 <link rel="preload" as="image" href="assets/img/hero-salle-m.webp" imagesrcset="assets/img/hero-salle-m-s.webp 720w, assets/img/hero-salle-m.webp 1000w" imagesizes="100vw" media="(max-width: 760px)">
 <script>document.documentElement.classList.add("js");if(window.matchMedia("(max-width: 760px)").matches)document.documentElement.classList.add("lite");</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Jacqueline","url":"https://jacqueline-restaurant.com/","email":"contact@jacqueline-restaurant.com","telephone":"+33 1 88 61 14 25","servesCuisine":["Française","Cuisine de saison"],"founder":{"@type":"Person","name":"Gustave Migdal","jobTitle":"Chef"},"menu":"https://jacqueline-restaurant.com/#carte","address":{"@type":"PostalAddress","streetAddress":"23 rue de la Victoire","postalCode":"75009","addressLocality":"Paris","addressCountry":"FR"},"acceptsReservations":"https://bookings.zenchef.com/results?rid=388647&pid=1001","image":"https://jacqueline-restaurant.com/assets/img/hero-salle.jpg","logo":"https://jacqueline-restaurant.com/apple-touch-icon.png","priceRange":"€€€","hasMenu":"https://jacqueline-restaurant.com/assets/menu-jacqueline.pdf","sameAs":["https://www.instagram.com/jacqueline_restaurantparis/"]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Jacqueline","description":"Chez Jacqueline, Gustave Migdal propose une cuisine gastronomique française contemporaine, ancrée dans ses fondamentaux et attachée aux produits et aux saisons. Il élargit librement sa palette de saveurs par le jeu des cuissons, notamment la flamme, le grillé et le fumé, des sauces et des bouillons, en puisant aussi dans les ingrédients et condiments d'Asie pour enrichir ses accords.\n\nMais c'est surtout dans l'assiette que sa cuisine révèle sa personnalité : des produits parfois très simples, des accords inattendus, une remarquable justesse des goûts et cette capacité à transformer la surprise en un plaisir gourmand qui suscite l'émotion.\n\nLe repas se découvre en séquences, dans une salle intimiste, chaleureuse et élégante, ouverte sur la cuisine, où l'attention portée aux convives s'accompagne d'une atmosphère décontractée, sans formalisme.","url":"https://jacqueline-restaurant.com/","email":"contact@jacqueline-restaurant.com","telephone":"+33 1 88 61 14 25","contactPoint":{"@type":"ContactPoint","telephone":"+33 1 88 61 14 26"},"servesCuisine":["Française","Cuisine de saison"],"founder":{"@type":"Person","name":"Gustave Migdal","jobTitle":"Chef"},"menu":"https://jacqueline-restaurant.com/#carte","address":{"@type":"PostalAddress","streetAddress":"23 rue de la Victoire","postalCode":"75009","addressLocality":"Paris","addressCountry":"FR"},"acceptsReservations":"https://bookings.zenchef.com/results?rid=388647&pid=1001","image":"https://jacqueline-restaurant.com/assets/img/hero-salle.jpg","logo":"https://jacqueline-restaurant.com/apple-touch-icon.png","priceRange":"€€€","hasMenu":"https://jacqueline-restaurant.com/assets/menu-jacqueline.pdf","sameAs":["https://www.instagram.com/jacqueline_restaurantparis/"]}
 </script>
 <style>
   @font-face {
@@ -637,6 +637,13 @@ function gtag_report_conversion(url) {
   .pr-list:hover .pr-pub{opacity:.32;}
   .pr-list .pr-link:hover .pr-pub,.pr-list .pr-link:focus-visible .pr-pub{opacity:1;color:var(--bourgogne);}
   .pr-link:focus-visible{outline:1px solid var(--bourgogne);outline-offset:-1px;}
+  .pr-link{padding-bottom:1.1rem;}
+  .pr-quote{max-width:38rem;margin:0 auto;font-family:'Newsreader', serif;font-style:italic;font-size:clamp(1.05rem, 1.7vw, 1.3rem);line-height:1.5;color:var(--encre);}
+  .pr-quote p + p{margin-top:.5rem;}
+  .pr-src{padding:1.1rem 0 clamp(1.8rem, 4.5vw, 3.2rem);color:var(--gris);font-size:.62rem;}
+  .pr-src cite{font-style:normal;}
+  .pr-src a{color:var(--bourgogne);text-decoration:none;border-bottom:1px solid var(--rose);padding-bottom:1px;}
+  .pr-src a:hover{border-color:var(--bourgogne);}
 
   /* the preview: a small newspaper page — masthead, photograph, headline, columns */
   .pr-card{display:block;width:24rem;background:#fbf8f2;color:var(--encre);text-align:left;pointer-events:none;}
@@ -647,6 +654,7 @@ function gtag_report_conversion(url) {
   .pr-logo--hardis{font-family:'Belleza', sans-serif;font-size:.86rem;letter-spacing:.3em;text-transform:uppercase;}
   .pr-logo-img{display:block;height:1.55rem;width:auto;}
   .pr-logo--bonbon{font-family:'Newsreader', serif;font-style:italic;font-weight:500;font-size:1.12rem;letter-spacing:-.02em;}
+  .pr-logo--figaro{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:1rem;letter-spacing:-.01em;}
   .pr-logo--fdl{font-family:'Newsreader', serif;font-weight:500;font-size:.98rem;letter-spacing:.02em;text-transform:uppercase;}
   .pr-logo--yonder{font-family:'Helvetica Neue', Arial, sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;}
   .pr-card-img{display:block;aspect-ratio:4 / 3.4;overflow:hidden;background:#d8cfc2;}
@@ -1056,64 +1064,100 @@ function gtag_report_conversion(url) {
       <h2 class="h2" id="presse-t" data-reveal>Jacqueline dans la presse</h2>
       <ul class="pr-list">
       <li class="pr-item" data-reveal>
-        <a class="pr-link" href="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien" target="_blank" rel="noopener" data-pr="tribune">
-          <span class="pr-meta label">François Simon</span>
-          <span class="pr-pub">La Tribune Dimanche</span>
-          <span class="pr-title">François Simon a testé pour vous Jacqueline, dans le 9<sup>e</sup> arrondissement parisien</span>
-          <span class="pr-card" aria-hidden="true">
-            <span class="pr-card-head"><span class="pr-logo pr-logo--tribune">La Tribune Dimanche</span><span class="pr-cat">Gastronomie &amp; sorties</span></span>
-            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-            <span class="pr-card-body"><span class="pr-card-title">François Simon a testé pour vous Jacqueline, dans le 9<sup>e</sup> arrondissement parisien</span><i></i><i></i><i></i></span>
-          </span>
-        </a>
+        <article>
+          <a class="pr-link" href="https://www.lefigaro.fr/gastronomie/au-restaurant-parisien-jacqueline-un-diner-colin-maillard-qui-tombe-juste-20261022" target="_blank" rel="noopener" data-pr="figaro">
+            <span class="pr-meta label">Emmanuel Rubin · <time datetime="2026-10-23">23 octobre 2026</time></span>
+            <span class="pr-pub">Le Figaro</span>
+            <span class="pr-title">Jacqueline et son appétit colin-maillard</span>
+            <span class="pr-card" aria-hidden="true">
+              <span class="pr-card-head"><span class="pr-logo pr-logo--figaro">Le Figaro</span><span class="pr-cat">Figaroscope</span></span>
+              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+              <span class="pr-card-body"><span class="pr-card-title">Jacqueline et son appétit colin-maillard</span><i></i><i></i><i></i></span>
+            </span>
+          </a>
+          <blockquote class="pr-quote" cite="https://www.lefigaro.fr/gastronomie/au-restaurant-parisien-jacqueline-un-diner-colin-maillard-qui-tombe-juste-20261022"><p>«&nbsp;un sens de la composition, une sensibilité de technique&nbsp;»</p><p>«&nbsp;la fine flamme du barbecue binchotan&nbsp;»</p></blockquote>
+          <p class="pr-src label"><cite>Le Figaro</cite> · <a href="https://www.lefigaro.fr/gastronomie/au-restaurant-parisien-jacqueline-un-diner-colin-maillard-qui-tombe-juste-20261022" target="_blank" rel="noopener">Lire l’article</a></p>
+        </article>
       </li>
       <li class="pr-item" data-reveal>
-        <a class="pr-link" href="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/" target="_blank" rel="noopener" data-pr="hardis">
-          <span class="pr-meta label">Club Pépites</span>
-          <span class="pr-pub">Les Hardis</span>
-          <span class="pr-title">Club Pépites&nbsp;: producteurs et chefs, l’entretien</span>
-          <span class="pr-card" aria-hidden="true">
-            <span class="pr-card-head"><span class="pr-logo pr-logo--hardis">Les Hardis</span><span class="pr-cat">Novembre 2026</span></span>
-            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-            <span class="pr-card-body"><span class="pr-card-title">Club Pépites&nbsp;: producteurs et chefs, l’entretien</span><i></i><i></i><i></i></span>
-          </span>
-        </a>
+        <article>
+          <a class="pr-link" href="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien" target="_blank" rel="noopener" data-pr="tribune">
+            <span class="pr-meta label">François Simon · <time datetime="2026-12-06">6 décembre 2026</time></span>
+            <span class="pr-pub">La Tribune Dimanche</span>
+            <span class="pr-title">Jacqueline, la surprise du chef</span>
+            <span class="pr-card" aria-hidden="true">
+              <span class="pr-card-head"><span class="pr-logo pr-logo--tribune">La Tribune Dimanche</span><span class="pr-cat">N° 166</span></span>
+              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+              <span class="pr-card-body"><span class="pr-card-title">Jacqueline, la surprise du chef</span><i></i><i></i><i></i></span>
+            </span>
+          </a>
+          <blockquote class="pr-quote" cite="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien"><p>«&nbsp;des contrepoints servis en timbales à vous décrocher la mâchoire&nbsp;»</p><p>«&nbsp;de brefs silences témoignant d’une sincère émotion. Hautement recommandable.&nbsp;»</p></blockquote>
+          <p class="pr-src label"><cite>La Tribune Dimanche</cite> · <a href="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien" target="_blank" rel="noopener">Lire l’article</a></p>
+        </article>
       </li>
       <li class="pr-item" data-reveal>
-        <a class="pr-link" href="https://www.lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/" target="_blank" rel="noopener" data-pr="bonbon">
-          <span class="pr-meta label">Coups de cœur</span>
-          <span class="pr-pub">Le Bonbon</span>
-          <span class="pr-title">Nouveaux restaurants&nbsp;: les coups de cœur de décembre à Paris</span>
-          <span class="pr-card" aria-hidden="true">
-            <span class="pr-card-head"><img class="pr-logo-img" src="assets/img/presse-le-bonbon.png" alt="Le Bonbon" width="252" height="80"><span class="pr-cat">Décembre 2026</span></span>
-            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-            <span class="pr-card-body"><span class="pr-card-title">Nouveaux restaurants&nbsp;: les coups de cœur de décembre à Paris</span><i></i><i></i><i></i></span>
-          </span>
-        </a>
+        <article>
+          <a class="pr-link" href="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026" target="_blank" rel="noopener" data-pr="yonder">
+            <span class="pr-meta label">Adrien Juif · <time datetime="2026-12-11">11 décembre 2026</time></span>
+            <span class="pr-pub">Yonder</span>
+            <span class="pr-title">Les restaurants préférés de la rédaction en 2026</span>
+            <span class="pr-card" aria-hidden="true">
+              <span class="pr-card-head"><span class="pr-logo pr-logo--yonder">Yonder</span><span class="pr-cat">Sélection 2026</span></span>
+              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+              <span class="pr-card-body"><span class="pr-card-title">Les restaurants préférés de la rédaction en 2026</span><i></i><i></i><i></i></span>
+            </span>
+          </a>
+          <blockquote class="pr-quote" cite="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026"><p>«&nbsp;Le programme pourrait sembler sage&nbsp;; les associations révèlent une personnalité déjà bien affirmée.&nbsp;»</p><p>«&nbsp;un repas qui nous a bien bluffés&nbsp;»</p></blockquote>
+          <p class="pr-src label"><cite>Yonder</cite> · <a href="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026" target="_blank" rel="noopener">Lire l’article</a></p>
+        </article>
       </li>
       <li class="pr-item" data-reveal>
-        <a class="pr-link" href="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026" target="_blank" rel="noopener" data-pr="yonder">
-          <span class="pr-meta label">Sélection 2026</span>
-          <span class="pr-pub">Yonder</span>
-          <span class="pr-title">Les meilleurs restaurants Yonder 2026</span>
-          <span class="pr-card" aria-hidden="true">
-            <span class="pr-card-head"><span class="pr-logo pr-logo--yonder">Yonder</span><span class="pr-cat">Les tops</span></span>
-            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-            <span class="pr-card-body"><span class="pr-card-title">Les meilleurs restaurants Yonder 2026</span><i></i><i></i><i></i></span>
-          </span>
-        </a>
+        <article>
+          <a class="pr-link" href="https://lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/" target="_blank" rel="noopener" data-pr="bonbon">
+            <span class="pr-meta label">Maria Sumalla · <time datetime="2026-12-04">4 décembre 2026</time></span>
+            <span class="pr-pub">Le Bonbon</span>
+            <span class="pr-title">Bistrot corse, menu gastronomique, saveurs ouest-africaines… Voici 5 nouveaux restaurants coups de cœur où s’attabler en décembre à Paris</span>
+            <span class="pr-card" aria-hidden="true">
+              <span class="pr-card-head"><img class="pr-logo-img" src="assets/img/presse-le-bonbon.png" alt="Le Bonbon" width="252" height="80"><span class="pr-cat">Coups de cœur</span></span>
+              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+              <span class="pr-card-body"><span class="pr-card-title">Bistrot corse, menu gastronomique, saveurs ouest-africaines… Voici 5 nouveaux restaurants coups de cœur où s’attabler en décembre à Paris</span><i></i><i></i><i></i></span>
+            </span>
+          </a>
+          <blockquote class="pr-quote" cite="https://lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/"><p>«&nbsp;Une découverte en cinq temps pour le dîner, avec des associations inattendues, pleine de caractère et de nuances&nbsp;»</p></blockquote>
+          <p class="pr-src label"><cite>Le Bonbon</cite> · <a href="https://lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/" target="_blank" rel="noopener">Lire l’article</a></p>
+        </article>
       </li>
       <li class="pr-item" data-reveal>
-        <a class="pr-link" href="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026" target="_blank" rel="noopener" data-pr="fdl">
-          <span class="pr-meta label">Nouvelles adresses</span>
-          <span class="pr-pub">Fine Dining Lovers</span>
-          <span class="pr-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span>
-          <span class="pr-card" aria-hidden="true">
-            <span class="pr-card-head"><span class="pr-logo pr-logo--fdl">Fine Dining Lovers</span><span class="pr-cat">Explorer</span></span>
-            <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-            <span class="pr-card-body"><span class="pr-card-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span><i></i><i></i><i></i></span>
-          </span>
-        </a>
+        <article>
+          <a class="pr-link" href="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026" target="_blank" rel="noopener" data-pr="fdl">
+            <span class="pr-meta label">Mathilde Bourge et Elide Achille · <time datetime="2026-12-04">4 décembre 2026</time></span>
+            <span class="pr-pub">Fine Dining Lovers</span>
+            <span class="pr-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span>
+            <span class="pr-card" aria-hidden="true">
+              <span class="pr-card-head"><span class="pr-logo pr-logo--fdl">Fine Dining Lovers</span><span class="pr-cat">Fin d’année</span></span>
+              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+              <span class="pr-card-body"><span class="pr-card-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span><i></i><i></i><i></i></span>
+            </span>
+          </a>
+          <blockquote class="pr-quote" cite="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026"><p>«&nbsp;une salle raffinée mais sans aucune ostentation&nbsp;»</p><p>«&nbsp;en suivant ses inspirations et le rythme des arrivages&nbsp;»</p></blockquote>
+          <p class="pr-src label"><cite>Fine Dining Lovers</cite> · <a href="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026" target="_blank" rel="noopener">Lire l’article</a></p>
+        </article>
+      </li>
+      <li class="pr-item" data-reveal>
+        <article>
+          <a class="pr-link" href="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/" target="_blank" rel="noopener" data-pr="hardis">
+            <span class="pr-meta label">Tristan Laffontas, fondateur de Club Pépites · <time datetime="2026-11-19">19 novembre 2026</time></span>
+            <span class="pr-pub">Les Hardis</span>
+            <span class="pr-title">Tristan de Club Pépites&nbsp;: le goût des autres</span>
+            <span class="pr-card" aria-hidden="true">
+              <span class="pr-card-head"><span class="pr-logo pr-logo--hardis">Les Hardis</span><span class="pr-cat">Entretien</span></span>
+              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
+              <span class="pr-card-body"><span class="pr-card-title">Tristan de Club Pépites&nbsp;: le goût des autres</span><i></i><i></i><i></i></span>
+            </span>
+          </a>
+          <blockquote class="pr-quote" cite="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/"><p>«&nbsp;ce qu’il a proposé dans son propre restaurant m’a bluffé&nbsp;»</p></blockquote>
+          <p class="pr-src label"><cite>Les Hardis</cite> · <a href="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/" target="_blank" rel="noopener">Lire l’article</a></p>
+        </article>
       </li>
       </ul>
     </div>
@@ -1138,7 +1182,7 @@ function gtag_report_conversion(url) {
   <div class="foot-cols">
     <div><h3 class="label">Adresse</h3><p>23 rue de la Victoire<br>75009 Paris</p></div>
     <div><h3 class="label">Horaires</h3><p>Déjeuner &amp; dîner<br>sur réservation</p></div>
-    <div><h3 class="label">Contact</h3><p><a href="tel:+33188611425">01 88 61 14 25</a><br><a href="mailto:contact@jacqueline-restaurant.com">contact@jacqueline-restaurant.com</a></p></div>
+    <div><h3 class="label">Contact</h3><p><a href="tel:+33188611425">01 88 61 14 25</a><br><a href="tel:+33188611426">01 88 61 14 26</a><br><a href="mailto:contact@jacqueline-restaurant.com">contact@jacqueline-restaurant.com</a></p></div>
     <div><h3 class="label">Suivre &amp; offrir</h3><p><a href="https://www.instagram.com/jacqueline_restaurantparis/" target="_blank" rel="noopener">Instagram</a><br><a href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_45e90ce2-3bd6-40c4-be2a-33f731c5031b&amp;language=fr&amp;primary-color=8b251d" target="_blank" rel="noopener">Bon cadeau</a></p></div>
   </div>
   <svg class="foot-mark" viewBox="0 0 2182.14 347.73" aria-hidden="true"><use href="#wordmark" fill="currentColor"/></svg>
