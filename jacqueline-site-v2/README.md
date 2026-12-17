@@ -7,6 +7,7 @@ Site statique : envoyer **tout le contenu de ce dossier** à la racine de l'héb
 - `index.html` : le site (une page).
 - `mentions-legales.html`, `confidentialite.html` : pages légales, liées depuis le pied de page.
 - `404.html` : page « introuvable ».
+- `presse.html` : la page presse, tous les articles (auteur, date, titre, citations, lien). L’accueil en présente trois, puis le bouton « Voir toute la presse ».
 - `assets/` : images, polices, vidéo, carte PDF.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` : icônes (onglet, écran d'accueil iPhone et Android).
 - `robots.txt`, `sitemap.xml` (avec les photos, pour Google Images) : pour Google.
