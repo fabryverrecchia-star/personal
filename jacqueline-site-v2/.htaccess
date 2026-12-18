@@ -1,16 +1,23 @@
-# Apache hosts only (OVH, o2switch, Ionos...). Ignored elsewhere.
+# ------------------------------------------------------------------
+#  Jacqueline · jacqueline-restaurant.com
+#  Configuration serveur (Apache, hébergement OVH)
+#  Studio_18h22 · Fabrizio Verrecchia · 2026
+# ------------------------------------------------------------------
+# page « introuvable » et encodage
 ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 AddType font/woff2 .woff2
 AddType application/manifest+json .webmanifest
 
+# redirection HTTPS
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # always HTTPS
+  # toujours en HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
+# en-têtes de sécurité
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
@@ -19,6 +26,7 @@ AddType application/manifest+json .webmanifest
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
+# mise en cache des images, vidéos et polices
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
@@ -31,6 +39,14 @@ AddType application/manifest+json .webmanifest
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
+# compression des fichiers texte
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript image/svg+xml application/manifest+json application/xml
+</IfModule>
+
+# les notes internes ne sont jamais servies
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.md$">
+    Require all denied
+  </FilesMatch>
 </IfModule>

@@ -3,9 +3,11 @@ Restaurant : Jacqueline, 23 rue de la Victoire, 75009 Paris
 Chef : Gustave Migdal
 
 /* CRÉDITS */
-Design, illustrations, photographies et développement : Fabrizio Verrecchia — Studio_18h22
+Conception, design, direction artistique, illustrations, photographies et développement :
+Studio_18h22 — Fabrizio Verrecchia
 Direction artistique intérieure et architecture d’intérieur : Pierre Gonalons (https://www.pierregonalons.com/)
 
 /* SITE */
 Langue : français
 Standards : HTML5, CSS3
+Dernière mise à jour : 2026/12/18
