@@ -3,7 +3,7 @@ const fs = require('fs');
 const assets = JSON.parse(fs.readFileSync('assets.json'));
 const sc = 250 / 293.25;
 const base = { blason: [457.93, 328.12 * sc + 18 + 59.24], logotype: [457.93, 59.24], romolo: [457.93, 59.24], remo: [457.93, 59.24], esperluette: [457.93, 59.24], cle: [32.94, 77.9], monogramme: [185.12, 234.47] };
-const COLORS = { rouge: '#CF1F00', carminio: '#811200', noir: '#050505', creme: '#EFDBC0', blanc: '#FFFFFF' };
+const COLORS = { carminio: '#811200', terracotta: '#BA3200', foresta: '#1A563D', sable: '#EFDBC0', travertin: '#F3F4F0', noir: '#050505' };
 const svgOf = (a, vb, fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" fill="${fill}"><title>Romolo &amp; Remo — ${a.name.replace(/&/g,'&amp;')}</title>${a.defs ? '<defs>' + a.defs + '</defs>' : ''}${a.body}</svg>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();

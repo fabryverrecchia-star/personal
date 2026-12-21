@@ -1,11 +1,11 @@
 <meta charset="utf-8">
 <title>Kit de marque Romolo & Remo</title>
-<meta name="claude:search" content="Kit de marque de l'osteria Romolo & Remo : logotype, pictogramme de la louve, enfants, étendard, devise, clé et monogramme à copier ou télécharger en SVG et PNG, en cinq couleurs. Comprend la palette avec HEX, RVB, CMJN et équivalents RAL Classic et RAL Design, ainsi qu'un cahier des teintes RAL par surface pour l'architecte. Fond sable, rouge carmin, style brand book.">
+<meta name="claude:search" content="Kit de marque de l'osteria Romolo & Remo : logotype, pictogramme de la louve, enfants, étendard, devise, clé et monogramme à copier ou télécharger en SVG et PNG, en six couleurs. Comprend la palette réduite (quatre couleurs principales, une secondaire, une d'appoint) avec HEX, RVB, CMJN et RAL, et les quatre RAL du chantier par surface pour l'architecte. Fond sable, rouge carmin, style brand book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#E4DDD2,#1b0d0a);--card:light-dark(#F3F4F0,#2a1511);--ink:light-dark(#1a0d09,#EFDBC0);--mute:light-dark(#6b5a50,#c2ac93);--line:light-dark(#cfc5b8,#4a2a22);--red:#CF1F00;--carm:#811200;--cream:#EFDBC0;--accent:light-dark(#CF1F00,#E94D1C)}
+:root{color-scheme:light dark;--bg:light-dark(#E4DDD2,#1b0d0a);--card:light-dark(#F3F4F0,#2a1511);--ink:light-dark(#1a0d09,#EFDBC0);--mute:light-dark(#6b5a50,#c2ac93);--line:light-dark(#cfc5b8,#4a2a22);--red:#CF1F00;--carm:#811200;--cream:#EFDBC0;--accent:light-dark(#811200,#BA3200)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -54,7 +54,17 @@ a{color:inherit}
 .col dt{color:var(--mute)}.col dd{margin:0;font-variant-numeric:tabular-nums}
 .ral{display:flex;align-items:center;gap:8px}
 .ral b{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid #0002}
-.de{font-size:12px;color:var(--mute)}
+.de{display:block;font-size:12px;color:var(--mute)}
+.pal{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.role{display:block;font:500 13px Inter,sans-serif;opacity:.8;margin-bottom:4px}
+.col.minor .chipc{height:96px}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.rc{background:var(--card);border-radius:14px;overflow:hidden}
+.rh{padding:18px 18px 14px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.rh .code{font-family:"Bodoni Moda",Georgia,serif;font-size:40px;line-height:1}
+.rc ul{margin:14px 0 0;padding:0 18px 0 36px;font-size:15px}.rc .small{padding:0 18px 16px;margin:10px 0 0}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:16px}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px}.ex .dot{margin-top:4px;flex:none}
 .warn{color:var(--accent)}
 /* table */
 .tw{overflow-x:auto;background:var(--card);border-radius:14px}
@@ -84,16 +94,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
   <div class="wrap">
     <div>
       <h1>Romolo <i>&amp;</i> Remo<br>kit de marque</h1>
-      <p>Tous les éléments graphiques de l'Osteria Dinamica, en vectoriel (SVG) et en image (PNG transparent, 3000 px), en cinq couleurs. Avec la palette, ses équivalents RAL et le cahier des teintes par surface.</p>
+      <p>Tous les éléments graphiques de l'Osteria Dinamica, en vectoriel (SVG) et en image (PNG transparent, 3000 px), en six couleurs. Avec la palette, ses RAL et les quatre RAL du chantier.</p>
       <div class="nav">
         <button class="btn fill" id="zip" hidden>Tout télécharger (.zip, 16 Mo)</button>
         <a class="btn" href="#elements">Éléments</a>
         <a class="btn" href="#couleurs">Couleurs</a>
-        <a class="btn" href="#surfaces">RAL par surface</a>
+        <a class="btn" href="#surfaces">RAL du chantier</a>
       </div>
       <p class="credit">Osteria del Sesto · Paris 6e<br>Direction artistique Fabrizio Verrecchia × Abysse Lab Paris<br>Architecture Laura Marchand · Studio_Utopia</p>
     </div>
-    <img src="kit/svg/romoloremo-blason-creme.svg" alt="Blason Romolo & Remo : deux enfants sur la louve portant l'étendard, au-dessus du logotype">
+    <img src="kit/svg/romoloremo-blason-sable.svg" alt="Blason Romolo & Remo : deux enfants sur la louve portant l'étendard, au-dessus du logotype">
   </div>
 </header>
 
@@ -108,7 +118,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <section class="band" id="couleurs" style="padding-top:0">
   <div class="wrap">
     <h2>Couleurs</h2>
-    <p class="lead">Cliquez sur une couleur pour copier son code HEX. Les RAL sont les teintes les plus proches, avec l'écart ΔE2000 : sous 2 l'écart est à peine visible, au-dessus de 5 il se voit.</p>
+    <p class="lead">Quatre couleurs principales, une secondaire, une d'appoint. Une seule référence RAL par couleur : la plus proche. Cliquez sur une couleur pour copier son code HEX.</p>
     <div class="pal" id="pal"></div>
     <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-couleurs.csv" data-f="romoloremo-couleurs.csv" target="_blank" rel="noopener">Télécharger la palette (.csv)</a></p>
   </div>
@@ -116,14 +126,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 
 <section class="band" id="surfaces" style="padding-top:0">
   <div class="wrap">
-    <h2>RAL par surface</h2>
-    <p class="lead">Cahier des teintes pour l'architecte : chaque surface, sa couleur, la référence RAL à commander et la finition.</p>
-    <div class="tw"><table class="stack"><thead><tr><th>Zone</th><th>Surface</th><th>Couleur</th><th>Référence RAL</th><th>Finition</th></tr></thead><tbody id="surf"></tbody></table></div>
-    <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-ral-surfaces.csv" data-f="romoloremo-ral-surfaces.csv" target="_blank" rel="noopener">Télécharger le cahier des teintes (.csv)</a></p>
+    <h2>Les 4 RAL du chantier</h2>
+    <p class="lead">Pour l'architecte : quatre références couvrent tout Romolo. Le verde foresta est réservé à Remo, le cherry aux touches.</p>
+    <div class="four" id="surf"></div>
+    <div class="extra" id="extra"></div>
+    <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-ral-surfaces.csv" data-f="romoloremo-ral-surfaces.csv" target="_blank" rel="noopener">Télécharger les RAL du chantier (.csv)</a></p>
     <div class="notes">
-      <div class="note"><h3>Le rosso carminio n'a pas d'équivalent RAL Classic</h3><p>Le RAL Classic le plus proche (3011) s'écarte de ΔE 10, ce qui est très visible. Il faut utiliser le RAL Design 040 30 40 pour le bois et le plâtre, ou faire une teinte sur mesure à partir d'un échantillon physique du HEX #811200 (fabricant de peinture ou NCS). Le RAL 3011 reste valable pour le thermolaquage du métal.</p></div>
+      <div class="note"><h3>Le rosso carminio</h3><p>Aucun RAL ne le reproduit exactement. Le RAL Design 040 30 40 est le plus proche ; pour une fidélité parfaite, faire une teinte sur mesure à partir d'un échantillon du HEX #811200.</p></div>
       <div class="note"><h3>Avant de commander</h3><ul><li>Valider chaque teinte sur nuancier physique RAL K7 et RAL Design System+.</li><li>Faire des échantillons A4 sur place, sous l'éclairage du lieu (2700 K) et en lumière du jour.</li><li>Les noms RAL Design sont officiellement en anglais : commander par le code, pas par le nom.</li><li>Les CMJN sont indicatifs : pour l'impression, faire une épreuve avec l'imprimeur.</li></ul></div>
-      <div class="note"><h3>Finitions</h3><ul><li>Murs : mat (moins de 5 GU) ou velours lessivable.</li><li>Menuiseries : satiné 30–40 GU.</li><li>Remo : laques brillantes (80 GU et plus) sur le cherry.</li><li>Radiateurs et grilles : même RAL et même brillance que le mur.</li></ul></div>
+      <div class="note"><h3>Finitions</h3><ul><li>Murs : mat (moins de 5 GU) ou velours lessivable.</li><li>Menuiseries et métal : satiné 30–40 GU.</li><li>Radiateurs et grilles : même RAL et même brillance que le mur.</li></ul></div>
     </div>
   </div>
 </section>
@@ -150,15 +161,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <script>
 {
 const D = __DATA__;
-const COL = [['rouge','#CF1F00','Rouge'],['carminio','#811200','Carminio'],['noir','#050505','Noir'],['creme','#EFDBC0','Crème'],['blanc','#FFFFFF','Blanc']];
-const BG = {rouge:'#F3F4F0',carminio:'#EFDBC0',noir:'#E4DDD2',creme:'#811200',blanc:'#CF1F00'};
+const COL = [['carminio','#811200','Rosso carminio'],['terracotta','#BA3200','Terracotta'],['foresta','#1A563D','Verde foresta'],['sable','#EFDBC0','Sand Dunes'],['travertin','#F3F4F0','Blanc travertin'],['noir','#050505','Noir']];
+const BG = {carminio:'#EFDBC0',terracotta:'#F3F4F0',foresta:'#EFDBC0',sable:'#811200',travertin:'#1A563D',noir:'#F3F4F0'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); };
 const f = (id, c, ext) => `kit/${ext}/romoloremo-${id}-${c}.${ext}`;
 
 document.getElementById('assets').innerHTML = D.assets.map(a => `
-  <article class="card" data-id="${a.id}" data-c="rouge">
-    <div class="pv" style="background:${BG.rouge}"><img loading="lazy" src="${f(a.id,'rouge','svg')}" alt="${esc(a.name)}"></div>
+  <article class="card" data-id="${a.id}" data-c="carminio">
+    <div class="pv" style="background:${BG.carminio}"><img loading="lazy" src="${f(a.id,'carminio','svg')}" alt="${esc(a.name)}"></div>
     <div class="meta">
       <div class="row"><h3>${esc(a.name)}</h3><span class="small">${a.png[0]}×${a.png[1]}</span></div>
       <div class="row">
@@ -166,32 +177,35 @@ document.getElementById('assets').innerHTML = D.assets.map(a => `
       </div>
       <div class="acts">
         <button class="chip cp">Copier SVG</button>
-        <a class="chip dl" data-k="svg" href="${f(a.id,'rouge','svg')}" target="_blank" rel="noopener">SVG</a>
-        <a class="chip dl" data-k="png" href="${f(a.id,'rouge','png')}" target="_blank" rel="noopener">PNG</a>
+        <a class="chip dl" data-k="svg" href="${f(a.id,'carminio','svg')}" target="_blank" rel="noopener">SVG</a>
+        <a class="chip dl" data-k="png" href="${f(a.id,'carminio','png')}" target="_blank" rel="noopener">PNG</a>
       </div>
     </div>
   </article>`).join('');
 
-const ralCell = (r) => r ? `<span class="ral"><b style="background:${r.hex}"></b>${esc(r.code)} · ${esc(r.name)}</span><span class="de ${r.de>5?'warn':''}">ΔE ${r.de}${r.de>8?' · écart fort':''}</span>` : '—';
 const light = h => { const n = parseInt(h.slice(1),16); return ((n>>16)*.3 + ((n>>8)&255)*.59 + (n&255)*.11) > 150; };
+const ralTxt = r => `<span class="ral"><b style="background:${r.hex}"></b>${esc(r.code)}</span><span class="de">${esc(r.kind)} · ${esc(r.name)} · ΔE ${r.de}</span>`;
 document.getElementById('pal').innerHTML = D.pal.map(p => `
-  <div class="col">
-    <button class="chipc" data-hex="${p.hex}" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}" aria-label="Copier ${p.hex}">${esc(p.name)}</button>
+  <div class="col ${p.role==='Principale'?'':'minor'}">
+    <button class="chipc" data-hex="${p.hex}" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}" aria-label="Copier ${p.hex}"><span class="role">${esc(p.role)}</span>${esc(p.name)}</button>
     <dl>
-      <dt>Usage</dt><dd>${esc(p.use)}</dd>
+      <dt>RAL</dt><dd>${ralTxt(p.ral)}</dd>
       <dt>HEX</dt><dd>${p.hex}</dd>
       <dt>RVB</dt><dd>${p.rgb.join(' ')}</dd>
       <dt>CMJN</dt><dd>${p.cmyk.join(' ')} <span class="de">indicatif</span></dd>
-      <dt>RAL Classic</dt><dd>${ralCell(p.classic)}</dd>
-      <dt>RAL Design</dt><dd>${ralCell(p.design)}</dd>
+      <dt>Usage</dt><dd>${esc(p.use)}</dd>
     </dl>
   </div>`).join('');
 
-const hexOf = Object.fromEntries(D.pal.map(p => [p.name, p.hex]));
-document.getElementById('surf').innerHTML = D.surf.map(([z,s,c,r,fi]) => {
-  const dots = c.split(' / ').map(n => hexOf[n] ? `<span class="dot" style="background:${hexOf[n]}"></span>` : '').join('');
-  return `<tr><td class="z">${esc(z)}</td><td>${esc(s)}</td><td>${dots}${esc(c)}</td><td>${esc(r)}</td><td>${esc(fi)}</td></tr>`;
-}).join('');
+const P = Object.fromEntries(D.pal.map(p => [p.name, p]));
+document.getElementById('surf').innerHTML = D.surf.map(([n, ss, fi]) => { const p = P[n]; return `
+  <div class="rc">
+    <div class="rh" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}"><span class="code">${esc(p.ral.code.replace('RAL ',''))}</span><span>RAL · ${esc(n)}</span></div>
+    <ul>${ss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="small">${esc(fi)}</p>
+  </div>`; }).join('');
+document.getElementById('extra').innerHTML = D.extra.map(([n, role, ss, fi]) => { const p = P[n]; return `
+  <div class="ex"><span class="dot" style="background:${p.hex}"></span><div><strong>${esc(role)} · ${esc(n)} · ${esc(p.ral.code)}</strong><br>${esc(ss)}<br><span class="small">${esc(fi)}</span></div></div>`; }).join('');
 
 let dl = null;
 const zb = document.getElementById('zip');

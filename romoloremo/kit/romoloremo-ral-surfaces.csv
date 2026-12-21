@@ -1,25 +1,7 @@
-﻿Zone;Surface;Couleur;Référence RAL;Finition
-Façades;Devanture Romolo (12 rue Dauphine) : bois, tôle, encadrements;Rosso carminio;RAL Design 040 30 40 (bois) · RAL 3011 (métal);Laque satinée extérieure 30–40 GU
-Façades;Lettrage et enseigne Romolo;Sand Dunes;RAL 1015;Laque mate ou feuille peinte
-Façades;Devanture Remo (9 rue de Nevers);Forest Green;RAL Design 170 30 35 · RAL 6028;Laque satinée extérieure
-Façades;Ferronneries, appliques, quincaillerie;Pitch Black;RAL 9005;Thermolaquage mat texturé
-Façades;Toile de store;Rosso carminio;Toile teinte sur HEX #811200 (nuancier fabricant);Acrylique teint masse
-Loggia;Murs;Sable gris;RAL Design 090 90 05 · RAL 1013;Mat < 5 GU, lessivable
-Loggia;Plafond;Carrot;RAL 2017;Mat
-Salle Romolo;Murs hauts;Sand Dunes;RAL Design 080 90 10 · RAL 1015;Mat velouté, lessivable
-Salle Romolo;Soubassement 0–110 cm;Rosso carminio;RAL Design 040 30 40;Satiné 30–40 GU
-Salle Romolo;Plafond;Rose poudre;RAL Design 075 90 10;Mat profond
-Salle Romolo;Menuiseries intérieures, portes, plinthes;Rosso carminio;RAL Design 040 30 40;Satiné 30–40 GU
-Salle Romolo;Pierre apparente;—;Conserver, brosser, hydrofuge incolore;Naturel
-Salle Romolo;Comptoir, faïence;Terre cuite;RAL Design 040 40 67 · RAL 2001 (zellige à teinter);Émaillé brillant
-Salle Romolo;Pieds, structures, luminaires;Pitch Black;RAL 9005 (ou laiton brut);Mat texturé
-Salle Romolo;Banquettes;Rosso carminio / Cherry;Textile ou cuir teint sur HEX;Velours ou cuir
-Salle Remo;Murs et plafond;Forest Green;RAL Design 170 30 35 · RAL 6028;Mat < 5 GU
-Salle Remo;Soubassement, comptoir;Cherry;RAL 4004 · RAL Design 010 30 40;Laque brillante 80+ GU
-Salle Remo;Menuiseries intérieures;Cherry;RAL 4004;Laque brillante
-Salle Remo;Métal;Pitch Black;Laiton brut + RAL 9005;Mat
-Sanitaires;Murs et plafond;Cherry;RAL 4004 · RAL Design 010 30 40;Velours lessivable (pièce humide)
-Sanitaires;Porte, signalétique;Carrot;RAL 2017;Satiné
-Signalétique;Pictogramme peint, plaques;Rouge pictogramme;RAL 2002 · RAL Design 040 40 67 sur fond RAL 1015;Mat
-Technique;Cuisine, réserves, locaux techniques;Blanc travertin;RAL 9003 · RAL Design 110 96 02;Satiné alimentaire lessivable
-Tous espaces;Radiateurs, grilles, trappes;Couleur du mur;Même RAL que le mur;Laque radiateur, même brillance
+﻿RAL;Couleur;Rôle;Surfaces;Finition
+RAL 040 30 40;Rosso carminio;Principale;Devanture Romolo (12 rue Dauphine), encadrements, store / Soubassement 0–110 cm de la salle Romolo / Menuiseries intérieures, portes, plinthes / Ferronneries, appliques, piètements;Satiné 30–40 GU (bois, plâtre) · thermolaquage mat texturé (métal)
+RAL 040 40 67;Terracotta;Principale;Comptoir Romolo, faïence et zellige / Pictogramme peint et plaques de signalétique / Plafond de la loggia;Émaillé brillant (céramique) · mat (peinture)
+RAL 1015;Sand Dunes;Principale;Murs hauts et plafond de la salle Romolo / Lettrage et enseigne de la façade / Fonds de signalétique;Mat velouté lessivable, moins de 5 GU
+RAL 9003;Blanc travertin;Principale;Murs de la loggia / Cuisine, réserves, locaux techniques / Sanitaires : plafond;Mat (loggia) · satiné alimentaire lessivable (cuisine)
+RAL 170 30 35;Verde foresta;Secondaire;Remo (9 rue de Nevers) : devanture, murs et plafond de la salle;Laque satinée (façade) · mat (intérieur)
+RAL 010 30 40;Cherry;Appoint;Banquettes, laques du comptoir et soubassement de Remo, murs des sanitaires;Laque brillante 80+ GU · velours lessivable (sanitaires)

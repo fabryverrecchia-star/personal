@@ -1,13 +1,7 @@
-﻿Couleur;Usage;HEX;RVB;CMJN (indicatif);RAL Classic;Nom;ΔE2000;RAL Design;Nom;ΔE2000
-Rosso carminio;Façades, soubassements, menuiseries;#811200;129 18 0;0 86 100 49;RAL 3011;Rouge brun;10.2;RAL 040 30 40;Corrosion Red;6.8
-Rouge logo;Logotype, signalétique;#CF1F00;207 31 0;0 85 100 19;RAL 2002;Orangé sang;4.9;RAL 040 50 70;Pompeii Red;6.4
-Rouge pictogramme;Pictogramme, louve;#C22A0F;194 42 15;0 78 92 24;RAL 2002;Orangé sang;3.9;RAL 040 40 67;China Red;4.1
-Terre cuite;Comptoir, céramique;#BA3200;186 50 0;0 73 100 27;RAL 2001;Orangé rouge;5.9;RAL 040 40 67;China Red;4.5
-Carrot;Accents, plafond de la loggia, WC;#E94D1C;233 77 28;0 67 88 9;RAL 2017;Orange RAL;3.1;RAL 050 60 70;Carrot Orange;5.6
-Cherry;Remo : soubassements, laques;#750831;117 8 49;0 93 58 54;RAL 4004;Violet bordeaux;4.5;RAL 010 30 40;Brown Magenta;3.4
-Forest Green;Remo : murs et plafond;#1A563D;26 86 61;70 0 29 66;RAL 6028;Vert pin;4.8;RAL 170 30 35;Trapper Green;2.2
-Pitch Black;Métal, ferronnerie;#050505;5 5 5;0 0 0 98;RAL 9005;Noir foncé;1.6;RAL 000 15 00;Ink Black;7.0
-Sand Dunes;Murs hauts de Romolo, lettrage;#EFDBC0;239 219 192;0 8 20 6;RAL 1015;Ivoire clair;2.2;RAL 080 90 10;Mushroom White;2.9
-Sable gris;Fonds, loggia;#E4DDD2;228 221 210;0 3 8 11;RAL 1013;Oyster white;3.3;RAL 090 90 05;Marzipan White;1.7
-Blanc travertin;Cuisine, technique;#F3F4F0;243 244 240;0 0 2 4;RAL 9003;Blanc de sécurité;1.6;RAL 110 96 02;Laundry White;1.1
-Rose poudre;Plafond de Romolo;#FFECD6;255 236 214;0 7 16 0;RAL 1013;Oyster white;5.9;RAL 075 90 10;Dessert Cream;1.9
+﻿Rôle;Couleur;Usage;HEX;RVB;CMJN (indicatif);RAL;Nom RAL;ΔE2000
+Principale;Rosso carminio;Façade Romolo, soubassements, menuiseries, ferronneries;#811200;129 18 0;0 86 100 49;RAL 040 30 40;Corrosion Red;6.8
+Principale;Terracotta;Comptoir, céramique, signalétique, pictogramme peint;#BA3200;186 50 0;0 73 100 27;RAL 040 40 67;China Red;4.5
+Principale;Sand Dunes;Murs hauts, plafonds, lettrage de l’enseigne;#EFDBC0;239 219 192;0 8 20 6;RAL 1015;Ivoire clair;2.2
+Principale;Blanc travertin;Loggia, cuisine, locaux techniques;#F3F4F0;243 244 240;0 0 2 4;RAL 9003;Blanc de sécurité;1.6
+Secondaire;Verde foresta;Remo : façade, murs et plafond;#1A563D;26 86 61;70 0 29 66;RAL 170 30 35;Trapper Green;2.2
+Appoint;Cherry;Touches : banquettes, laques du comptoir Remo, sanitaires;#750831;117 8 49;0 93 58 54;RAL 010 30 40;Brown Magenta;3.4
