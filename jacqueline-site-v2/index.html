@@ -318,6 +318,9 @@ function gtag_report_conversion(url) {
   .header .logo{justify-self:center;display:block;width:clamp(7rem, 10vw, 8.5rem);text-decoration:none;}
   .header-left,.header-right{display:flex;align-items:center;gap:clamp(1rem, 2.4vw, 2rem);}
   .header-right{justify-self:end;}
+  .header .lang{text-decoration:none;padding:.5rem .1rem;}
+  .header .lang-m{display:none;}
+  @media (max-width: 760px){ .header .lang-m{display:inline-block;font-size:.68rem;letter-spacing:.16em;} }
   .header a.label{text-decoration:none;opacity:.9;transition:opacity .3s ease;}
   .header a.label:hover{opacity:1;}
   .menu-btn{
@@ -686,6 +689,17 @@ function gtag_report_conversion(url) {
   .maison-grid .ph{aspect-ratio:4 / 5;}
   .maison-grid .maison-film{aspect-ratio:9 / 16;position:relative;overflow:hidden;background:#1d1311;}
   .maison-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .maison-film video:fullscreen{object-fit:contain;background:#000;}
+  /* commandes discrètes : son, revoir, plein écran */
+  .mf-ctrl{position:absolute;right:.5rem;bottom:.5rem;display:flex;gap:.35rem;z-index:2;}
+  .mf-btn{display:grid;place-items:center;width:2.15rem;height:2.15rem;border-radius:50%;border:0;padding:0;cursor:pointer;color:#fff9ed;background:rgba(29,12,8,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .25s;}
+  .mf-btn:hover{background:rgba(106,31,27,.85);}
+  .mf-btn:focus-visible{outline:2px solid #fff9ed;outline-offset:2px;}
+  .mf-btn .mf-on{display:none;} .mf-btn[aria-pressed="true"] .mf-on{display:inline;} .mf-btn[aria-pressed="true"] .mf-off{display:none;}
+  .mf-loader{position:absolute;left:50%;top:50%;width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;border-radius:50%;border:1px solid rgba(255,249,237,.28);border-top-color:#fff9ed;opacity:0;transition:opacity .3s;pointer-events:none;animation:mf-spin 1s linear infinite;z-index:1;}
+  .maison-film.is-loading .mf-loader{opacity:1;}
+  @keyframes mf-spin{to{transform:rotate(1turn);}}
+  @media (max-width: 760px){ .mf-ctrl{right:.3rem;bottom:.3rem;gap:.2rem;} .mf-btn{width:1.85rem;height:1.85rem;} .mf-btn svg{width:14px;height:14px;} }
   .maison-wide{margin-top:clamp(.9rem, 1.8vw, 1.6rem);}
   .maison-wide .ph{aspect-ratio:2 / 1;}
   @media (max-width: 760px){ .maison-wide .ph{aspect-ratio:4 / 3;} }
@@ -1065,6 +1079,7 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
 <header class="header" id="header">
   <div class="header-left">
     <button type="button" class="menu-btn label" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span class="hide-m">Menu</span></button>
+    <a class="label lang lang-m" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
     <a class="label hide-m" href="#carte" data-open-carte="menu">La carte</a>
   </div>
   <a href="#top" class="logo" aria-label="Jacqueline, retour en haut"><svg class="wm" viewBox="0 0 2182.14 347.73"><use href="#wordmark"/></svg></a>
@@ -1241,7 +1256,15 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
       <h2 class="h2" data-reveal>Une salle intime, au cœur du 9<sup>e</sup></h2>
       <div class="maison-grid">
         <figure class="ph" data-ink="photo" data-src="assets/img/salle-banquette.webp" data-paper="239,233,223" data-once><picture><source srcset="assets/img/salle-banquette-s.webp 640w, assets/img/salle-banquette.webp 933w" sizes="(max-width: 760px) 36vw, 30vw" type="image/webp"><img src="assets/img/salle-banquette.jpg" srcset="assets/img/salle-banquette-s.jpg 640w, assets/img/salle-banquette.jpg 933w" sizes="(max-width: 760px) 36vw, 30vw" alt="La banquette rose et les tables de marbre du restaurant Jacqueline" loading="lazy" width="933" height="1400"></picture></figure>
-        <figure class="maison-film" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="assets/img/maison-film-poster.jpg" data-mp4="assets/video/maison-film.mp4" data-mp4-m="assets/video/maison-film-m.mp4"></video></figure>
+        <figure class="maison-film">
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="assets/img/maison-film-poster.jpg" data-mp4="assets/video/maison-film.mp4" data-mp4-m="assets/video/maison-film-m.mp4" data-mp4-hd="assets/video/maison-film-hd.mp4" aria-label="Film : Gustave Migdal présente Jacqueline"></video>
+          <span class="mf-loader" aria-hidden="true"></span>
+          <div class="mf-ctrl">
+            <button type="button" class="mf-btn" data-mf="sound" aria-pressed="false" aria-label="Activer le son"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="mf-off" d="m16 9.5 5 5m0-5-5 5"/><path class="mf-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+            <button type="button" class="mf-btn" data-mf="restart" aria-label="Revoir depuis le début"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.7h3.7"/></svg></button>
+            <button type="button" class="mf-btn" data-mf="full" aria-label="Voir en plein écran, avec le son"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+          </div>
+        </figure>
         <figure class="ph" data-ink="photo" data-src="assets/img/facade.webp" data-paper="239,233,223" data-once><picture><source srcset="assets/img/facade-s.webp 640w, assets/img/facade.webp 933w" sizes="(max-width: 760px) 36vw, 30vw" type="image/webp"><img src="assets/img/facade.jpg" srcset="assets/img/facade-s.jpg 640w, assets/img/facade.jpg 933w" sizes="(max-width: 760px) 36vw, 30vw" alt="Façade du restaurant Jacqueline, 23 rue de la Victoire, Paris 9e" loading="lazy" width="933" height="1400"></picture></figure>
       </div>
     </div>
@@ -2640,26 +2663,57 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
   if(location.hash===linked) show();
 })();
 </script>
-<!-- ============ SCRIPT FILM DE LA MAISON : boucle muette, lancée à l’écran, en pause ailleurs ============ -->
+<!-- ============ SCRIPT FILM DE LA MAISON : boucle muette lancée à l’écran ; son, revoir et plein écran
+     (le plein écran active le son et charge la version 1080p) ; indicateur de chargement ============ -->
 <script>
 (function(){
   "use strict";
-  var v = document.querySelector(".maison-film video");
-  if(!v || !("IntersectionObserver" in window)) return;
-  // mouvement réduit demandé : l’image fixe suffit
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var set = false;
-  v.muted = true;
-  new IntersectionObserver(function(es){
-    if(es[0].isIntersecting){
-      if(!set){
-        set = true;
-        // fichier plus léger sur téléphone
-        v.src = window.matchMedia("(max-width: 760px)").matches ? v.dataset.mp4M : v.dataset.mp4;
+  var box = document.querySelector(".maison-film"), v = box && box.querySelector("video");
+  if(!v) return;
+  var snd = box.querySelector('[data-mf="sound"]'), set = false, wasMuted = true, hd = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var L = document.documentElement.lang === "en" ? { on:"Mute", off:"Turn the sound on" } : { on:"Couper le son", off:"Activer le son" };
+  function load(){
+    if(set) return; set = true;
+    box.classList.add("is-loading");
+    v.src = window.matchMedia("(max-width: 760px)").matches ? v.dataset.mp4M : v.dataset.mp4;
+  }
+  function play(){ load(); var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  function mute(m){ v.muted = m; snd.setAttribute("aria-pressed", m ? "false" : "true"); snd.setAttribute("aria-label", m ? L.off : L.on); }
+  // indicateur de chargement
+  ["waiting","seeking","loadstart"].forEach(function(e){ v.addEventListener(e, function(){ if(set) box.classList.add("is-loading"); }); });
+  ["playing","canplay","seeked"].forEach(function(e){ v.addEventListener(e, function(){ if(!v.seeking) box.classList.remove("is-loading"); }); });
+  v.addEventListener("pause", function(){ box.classList.remove("is-loading"); });
+  // lecture à l’écran, pause ailleurs (sauf en plein écran)
+  if("IntersectionObserver" in window && !reduce){
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting) play();
+      else if(set && !document.fullscreenElement && !document.webkitFullscreenElement) v.pause();
+    }, { rootMargin:"150px" }).observe(box);
+  }
+  snd.addEventListener("click", function(){ mute(!v.muted); play(); });
+  box.querySelector('[data-mf="restart"]').addEventListener("click", function(){ load(); v.currentTime = 0; play(); });
+  box.querySelector('[data-mf="full"]').addEventListener("click", function(){
+    wasMuted = v.muted; mute(false); load();
+    if(v.requestFullscreen){
+      // ordinateur : version 1080p, reprise au même instant
+      if(!hd && v.dataset.mp4Hd){
+        hd = true; var t = v.currentTime || 0;
+        v.addEventListener("loadedmetadata", function f(){ v.removeEventListener("loadedmetadata", f); try{ v.currentTime = t; }catch(e){} play(); });
+        v.src = v.dataset.mp4Hd;
       }
-      var p = v.play(); if(p && p.catch) p.catch(function(){});
-    } else if(set) v.pause();
-  }, { rootMargin:"150px" }).observe(v.parentNode);
+      v.controls = true;
+      var r = v.requestFullscreen(); if(r && r.catch) r.catch(function(){ v.controls = false; });
+      play();
+    } else if(v.webkitEnterFullscreen){
+      // iPhone : plein écran natif de la vidéo
+      play(); try{ v.webkitEnterFullscreen(); }catch(e){}
+    } else play();
+  });
+  // sortie du plein écran : retour à l’état du son choisi avant
+  function exit(){ v.controls = false; mute(wasMuted); if(!v.paused) return; play(); }
+  document.addEventListener("fullscreenchange", function(){ if(!document.fullscreenElement) exit(); });
+  v.addEventListener("webkitendfullscreen", exit);
 })();
 </script>
 
