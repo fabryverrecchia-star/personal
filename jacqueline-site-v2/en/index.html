@@ -698,7 +698,15 @@ function gtag_report_conversion(url) {
   .mf-loader{position:absolute;left:50%;top:50%;width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;border-radius:50%;border:1px solid rgba(255,249,237,.28);border-top-color:#fff9ed;opacity:0;transition:opacity .3s;pointer-events:none;animation:mf-spin 1s linear infinite;z-index:1;}
   .maison-film.is-loading .mf-loader{opacity:1;}
   @keyframes mf-spin{to{transform:rotate(1turn);}}
-  @media (max-width: 760px){ .mf-ctrl{right:.3rem;bottom:.3rem;gap:.2rem;} .mf-btn{width:1.85rem;height:1.85rem;} .mf-btn svg{width:14px;height:14px;} }
+  /* téléphone : le triptyque devient une bande à faire glisser, le film au centre, les photos de part et d’autre */
+  @media (max-width: 760px){
+    .maison-grid{display:flex;align-items:center;gap:.75rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter) .2rem;margin-top:2.4rem;}
+    .maison-grid::-webkit-scrollbar{display:none;}
+    .maison-grid>*{flex:0 0 auto;scroll-snap-align:center;}
+    .maison-grid .ph{width:68vw;}
+    .maison-grid .maison-film{width:min(68vw, calc(78svh * 9 / 16));}
+  }
+  @media (max-width: 760px){ .mf-ctrl{right:.4rem;top:.4rem;bottom:auto;gap:.2rem;} .mf-btn{width:1.85rem;height:1.85rem;} .mf-btn svg{width:14px;height:14px;} }
   .maison-wide{margin-top:clamp(.9rem, 1.8vw, 1.6rem);}
   .maison-wide .ph{aspect-ratio:2 / 1;}
   @media (max-width: 760px){ .maison-wide .ph{aspect-ratio:4 / 3;} }
@@ -1254,9 +1262,9 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
       <span class="label eyebrow" data-reveal>The house</span>
       <h2 class="h2" data-reveal>An intimate room in the heart of the&nbsp;9<sup>th</sup></h2>
       <div class="maison-grid">
-        <figure class="ph" data-ink="photo" data-src="../assets/img/salle-banquette.webp" data-paper="239,233,223" data-once><picture><source srcset="../assets/img/salle-banquette-s.webp 640w, ../assets/img/salle-banquette.webp 933w" sizes="(max-width: 760px) 36vw, 30vw" type="image/webp"><img src="../assets/img/salle-banquette.jpg" srcset="../assets/img/salle-banquette-s.jpg 640w, ../assets/img/salle-banquette.jpg 933w" sizes="(max-width: 760px) 36vw, 30vw" alt="The pink banquette and marble tables at Jacqueline" loading="lazy" width="933" height="1400"></picture></figure>
+        <figure class="ph" data-ink="photo" data-src="../assets/img/salle-banquette.webp" data-paper="239,233,223" data-once><picture><source srcset="../assets/img/salle-banquette-s.webp 640w, ../assets/img/salle-banquette.webp 933w" sizes="(max-width: 760px) 68vw, 30vw" type="image/webp"><img src="../assets/img/salle-banquette.jpg" srcset="../assets/img/salle-banquette-s.jpg 640w, ../assets/img/salle-banquette.jpg 933w" sizes="(max-width: 760px) 68vw, 30vw" alt="The pink banquette and marble tables at Jacqueline" loading="lazy" width="933" height="1400"></picture></figure>
         <figure class="maison-film">
-          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="../assets/img/maison-film-poster.jpg" data-mp4="../assets/video/maison-film.mp4" data-mp4-m="../assets/video/maison-film-m.mp4" data-mp4-hd="../assets/video/maison-film-hd.mp4" aria-label="Film: Gustave Migdal introduces Jacqueline"></video>
+          <video muted autoplay loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="../assets/img/maison-film-poster.jpg" data-mp4="../assets/video/maison-film.mp4" data-mp4-m="../assets/video/maison-film-m.mp4" data-mp4-hd="../assets/video/maison-film-hd.mp4" aria-label="Film: Gustave Migdal introduces Jacqueline"></video>
           <span class="mf-loader" aria-hidden="true"></span>
           <div class="mf-ctrl">
             <button type="button" class="mf-btn" data-mf="sound" aria-pressed="false" aria-label="Turn the sound on"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="mf-off" d="m16 9.5 5 5m0-5-5 5"/><path class="mf-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
@@ -1264,7 +1272,7 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
             <button type="button" class="mf-btn" data-mf="full" aria-label="Watch full screen, with sound"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
           </div>
         </figure>
-        <figure class="ph" data-ink="photo" data-src="../assets/img/facade.webp" data-paper="239,233,223" data-once><picture><source srcset="../assets/img/facade-s.webp 640w, ../assets/img/facade.webp 933w" sizes="(max-width: 760px) 36vw, 30vw" type="image/webp"><img src="../assets/img/facade.jpg" srcset="../assets/img/facade-s.jpg 640w, ../assets/img/facade.jpg 933w" sizes="(max-width: 760px) 36vw, 30vw" alt="The façade of Jacqueline, 23 rue de la Victoire, Paris 9th" loading="lazy" width="933" height="1400"></picture></figure>
+        <figure class="ph" data-ink="photo" data-src="../assets/img/facade.webp" data-paper="239,233,223" data-once><picture><source srcset="../assets/img/facade-s.webp 640w, ../assets/img/facade.webp 933w" sizes="(max-width: 760px) 68vw, 30vw" type="image/webp"><img src="../assets/img/facade.jpg" srcset="../assets/img/facade-s.jpg 640w, ../assets/img/facade.jpg 933w" sizes="(max-width: 760px) 68vw, 30vw" alt="The façade of Jacqueline, 23 rue de la Victoire, Paris 9th" loading="lazy" width="933" height="1400"></picture></figure>
       </div>
     </div>
   </section>
@@ -2677,7 +2685,15 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
     box.classList.add("is-loading");
     v.src = window.matchMedia("(max-width: 760px)").matches ? v.dataset.mp4M : v.dataset.mp4;
   }
-  function play(){ load(); var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  v.defaultMuted = true; v.muted = true;
+  // lecture refusée par le téléphone (économie d’énergie…) : l’affiche reste, un toucher lance le film
+  function play(){ load(); var p = v.play(); if(p && p.catch) p.catch(function(){ box.classList.remove("is-loading"); }); }
+  v.addEventListener("click", function(){ if(v.paused) play(); });
+  v.addEventListener("loadeddata", function(){ if(v.paused && !document.hidden) play(); });
+  // téléphone : la bande s’ouvre sur le film
+  var grid = box.parentNode;
+  function center(){ if(grid.scrollWidth > grid.clientWidth) grid.scrollLeft = box.offsetLeft - (grid.clientWidth - box.offsetWidth) / 2; }
+  center(); window.addEventListener("load", center);
   function mute(m){ v.muted = m; snd.setAttribute("aria-pressed", m ? "false" : "true"); snd.setAttribute("aria-label", m ? L.off : L.on); }
   // indicateur de chargement
   ["waiting","seeking","loadstart"].forEach(function(e){ v.addEventListener(e, function(){ if(set) box.classList.add("is-loading"); }); });
