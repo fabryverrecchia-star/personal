@@ -11,6 +11,9 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- langue : un visiteur dont le navigateur n’est pas réglé en français arrive sur la version anglaise ;
+     un choix fait avec le sélecteur FR / EN est mémorisé et toujours respecté -->
+<script>(function(){var K="jacqueline-lang";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"));}catch(x){}});try{if(localStorage.getItem(K)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];for(var i=0;i<l.length;i++)if(/^fr/i.test(l[i]))return;location.replace("en/presse.html"+location.hash);}catch(e){}})();</script>
 <!-- Balise Google (Consent Mode v2) : tout est refusé par défaut ; gtm.js n’est chargé
      par le bandeau cookies qu’une fois l’accord du visiteur donné -->
 <script>
@@ -279,6 +282,9 @@ function gtag_report_conversion(url) {
 }
 </script>
 <link rel="canonical" href="https://jacqueline-restaurant.com/presse.html">
+<link rel="alternate" hreflang="fr" href="https://jacqueline-restaurant.com/presse.html">
+<link rel="alternate" hreflang="en" href="https://jacqueline-restaurant.com/en/presse.html">
+<link rel="alternate" hreflang="x-default" href="https://jacqueline-restaurant.com/presse.html">
 <meta name="theme-color" content="#6a1f1b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -301,7 +307,10 @@ function gtag_report_conversion(url) {
   .top .back{text-decoration:none;}
   .top .logo{justify-self:center;display:block;width:clamp(7rem, 10vw, 8.5rem);}
   .top .logo svg{display:block;width:100%;height:auto;fill:currentColor;}
-  .top .book{justify-self:end;text-decoration:none;padding:.6rem 1.2rem;border-radius:999px;background:var(--encre);color:var(--ivoire-light);}
+  .top-r{justify-self:end;display:flex;align-items:center;gap:clamp(.8rem,2vw,1.4rem);}
+  .top .lang{text-decoration:none;}
+  @media(max-width:480px){.top .lang{display:none}}
+  .top .book{text-decoration:none;padding:.6rem 1.2rem;border-radius:999px;background:var(--encre);color:var(--ivoire-light);}
   main{width:min(100% - 2 * var(--gutter), 42rem);margin:clamp(3.5rem, 9vw, 6rem) auto clamp(4rem, 10vw, 7rem);}
   .eyebrow{display:block;color:var(--bourgogne);margin-bottom:1.2rem;}
   h1{font-weight:300;font-style:italic;font-size:clamp(1.8rem, 3.4vw, 2.5rem);line-height:1.15;}
@@ -367,7 +376,10 @@ function gtag_report_conversion(url) {
 <path d="M1608.4,207.26l8.52-1.56-10.93,49.77c-.57,2.59-4.43,6.58-7.37,8.18l-179.83-.39c7.18-10.31,14.98-9.46,25.88-13.97l.15-229.18-20.98-8.65c-1.4-.58-2.48-4.73-2.53-6.33l69.92.25c1.29,10.65-23.85,8.47-23.85,17.53l-.16,212.17c0,9.86,8.57,18.3,18.02,18.24l59.47-.42c29.09-.2,53.82-17.21,63.7-45.66Z"/>
 <path d="M1.84,189.07c4.18-16.46,19.28-26.14,34.81-27.47,11.41-.98,21.75,4.81,26.84,14.02-15.47,1.9-25.91,7.94-31.83,18.18-6.61,11.43-6.72,24.66-.55,36.82,11.09,21.85,34.95,29.51,59.24,23.95,20.54-4.7,37.88-26.27,38-51.58l.8-175.35c.09-18.66-20.33-10.98-24.83-23.15l71.32-.28c1.56,9.66-25.04,7.88-25.07,18.77l-.48,178.95c-.07,24.89-15.67,45.11-37.86,54.94-24.81,10.99-53.69,10.63-78.09-1.13C8.96,243.59-5.31,217.26,1.84,189.07Z"/>
 <path d="M1704.36,263.54l-68.67-.17c.3-13.88,23.55-2.77,23.54-25.5l-.12-217.65-22.18-9.51-.31-5.48,67.34-.08c.3.31,1.72,5.08.75,5.45l-6.52,2.5-16.39,8,.15,223.93c0,4.53,11.54,9.29,15.78,10.23l5.67,1.26c1.53.34,1.3,4.79.97,6.99Z"/></svg></a>
-  <a class="book label" href="https://bookings.zenchef.com/results?rid=388647&amp;pid=1001" target="_blank" rel="noopener" onclick="gtag_report_conversion();">Réserver</a>
+  <div class="top-r">
+    <a class="lang label" href="en/presse.html" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+    <a class="book label" href="https://bookings.zenchef.com/results?rid=388647&amp;pid=1001" target="_blank" rel="noopener" onclick="gtag_report_conversion();">Réserver</a>
+  </div>
 </header>
 <!-- ============ CONTENU ============ -->
 <main class="press-page">
@@ -485,7 +497,7 @@ function gtag_report_conversion(url) {
 </main>
 <!-- ============ PIED DE PAGE ============ -->
 <footer class="foot label">
-  <span>© 2026 Jacqueline · <span aria-current="page">Presse</span> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-cookies>Gestion des cookies</a></span>
+  <span>© 2026 Jacqueline · <span aria-current="page">Presse</span> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-cookies>Gestion des cookies</a> · <a href="en/presse.html" hreflang="en" lang="en" data-lang="en">English</a></span>
   <span>Design, illustrations &amp; photographies : Fabrizio Verrecchia — Studio_18h22</span>
 </footer>
 

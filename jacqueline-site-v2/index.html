@@ -11,6 +11,9 @@
 <html lang="fr" class="is-loading">
 <head>
 <meta charset="UTF-8">
+<!-- langue : un visiteur dont le navigateur n’est pas réglé en français arrive sur la version anglaise ;
+     un choix fait avec le sélecteur FR / EN est mémorisé et toujours respecté -->
+<script>(function(){var K="jacqueline-lang";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"));}catch(x){}});try{if(localStorage.getItem(K)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];for(var i=0;i<l.length;i++)if(/^fr/i.test(l[i]))return;location.replace("en/"+location.hash);}catch(e){}})();</script>
 <!-- Balise Google (Consent Mode v2) : tout est refusé par défaut ; gtm.js n’est chargé
      par le bandeau cookies qu’une fois l’accord du visiteur donné -->
 <script>
@@ -46,11 +49,15 @@ function gtag_report_conversion(url) {
 <meta name="theme-color" content="#6a1f1b">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://jacqueline-restaurant.com/">
+<link rel="alternate" hreflang="fr" href="https://jacqueline-restaurant.com/">
+<link rel="alternate" hreflang="en" href="https://jacqueline-restaurant.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://jacqueline-restaurant.com/">
 <meta name="author" content="Jacqueline">
 <link rel="author" href="humans.txt">
 <meta property="og:type" content="restaurant">
 <meta property="og:site_name" content="Jacqueline">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://jacqueline-restaurant.com/">
 <meta property="og:title" content="Jacqueline · Restaurant du chef Gustave Migdal · Paris 9e">
 <meta property="og:description" content="Restaurant du chef Gustave Migdal, 23 rue de la Victoire, Paris 9e. Menus en séquences, accords mets et vins.">
@@ -660,22 +667,6 @@ function gtag_report_conversion(url) {
   .chef-press .label:hover{text-decoration:underline;text-underline-offset:.28em;}
   .chef-press a:focus-visible{outline:2px solid var(--bourgogne);outline-offset:4px;}
   @media (max-width: 860px){ .chef-grid{grid-template-columns:1fr;} .chef-grid .ph{max-width:30rem;} }
-  /* le film du chef : format vertical d’origine (9:16), image et couleurs intactes */
-  .chef-film{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem, 7vw, 7rem);align-items:center;margin-top:clamp(4rem, 9vw, 8rem);}
-  .chef-film-txt{max-width:30rem;justify-self:end;}
-  .chef-film-t{font-weight:400;font-style:italic;font-size:clamp(1.45rem, 2.3vw, 2rem);line-height:1.25;margin:.2rem 0 1.2rem;text-wrap:balance;}
-  .chef-film-d{margin-top:1.4rem;color:var(--bourgogne);font-size:.66rem;}
-  .chef-film-v{position:relative;width:min(100%, 25rem, calc(82svh * 9 / 16));aspect-ratio:9 / 16;background:#1d1311;overflow:hidden;}
-  .chef-film-v video{display:block;width:100%;height:100%;object-fit:cover;background:#1d1311;}
-  .chef-film-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;border:0;cursor:pointer;color:#fff9ed;background:linear-gradient(to top, rgba(29,12,8,.55), rgba(29,12,8,0) 55%);transition:opacity .45s ease;}
-  .chef-film-play .label{font-size:.7rem;letter-spacing:.22em;text-shadow:0 1px 8px rgba(20,8,4,.6);}
-  .chef-film-ico{display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;border:1px solid rgba(255,249,237,.75);background:rgba(106,31,27,.55);backdrop-filter:blur(3px);transition:transform .5s var(--ease), background .3s;}
-  .chef-film-ico svg{margin-left:3px;}
-  .chef-film-play:hover .chef-film-ico{transform:scale(1.06);background:rgba(106,31,27,.8);}
-  .chef-film-play:focus-visible{outline:2px solid #fff9ed;outline-offset:-6px;}
-  .chef-film.is-playing .chef-film-play{opacity:0;pointer-events:none;}
-  .film-on .book-bar{transform:translateY(calc(100% + 2rem)) !important;}
-  @media (max-width: 860px){ .chef-film{grid-template-columns:1fr;gap:2rem;} .chef-film-txt{justify-self:start;} .chef-film-v{justify-self:center;width:min(100%, 24rem, calc(84svh * 9 / 16));} }
 
   /* ============ GALERIE ============ */
   /* carrousel photo : même bande que les séquences, sur le papier */
@@ -690,9 +681,11 @@ function gtag_report_conversion(url) {
   @media (max-width: 760px){ .gal-card{height:min(62svh, 30rem);} .gal-foot .seq-nav{display:none;} }
 
   /* ============ LA MAISON ============ */
-  .maison-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.9rem, 1.8vw, 1.6rem);margin-top:3.2rem;}
+  /* triptyque : la salle, le film en boucle (format vertical d’origine), la façade */
+  .maison-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:clamp(.6rem, 1.8vw, 1.6rem);margin-top:3.2rem;}
   .maison-grid .ph{aspect-ratio:4 / 5;}
-  .maison-grid .ph:nth-child(2){margin-top:clamp(2rem, 8vw, 7rem);}
+  .maison-grid .maison-film{aspect-ratio:9 / 16;position:relative;overflow:hidden;background:#1d1311;}
+  .maison-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .maison-wide{margin-top:clamp(.9rem, 1.8vw, 1.6rem);}
   .maison-wide .ph{aspect-ratio:2 / 1;}
   @media (max-width: 760px){ .maison-wide .ph{aspect-ratio:4 / 3;} }
@@ -1076,6 +1069,7 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
   </div>
   <a href="#top" class="logo" aria-label="Jacqueline, retour en haut"><svg class="wm" viewBox="0 0 2182.14 347.73"><use href="#wordmark"/></svg></a>
   <div class="header-right">
+    <a class="label hide-m lang" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
     <a class="label hide-m" href="https://www.google.com/maps/search/?api=1&query=23+rue+de+la+Victoire+75009+Paris" target="_blank" rel="noopener">23 rue de la Victoire</a>
     <a class="pill pill--light label" href="https://bookings.zenchef.com/results?rid=388647&amp;pid=1001" target="_blank" rel="noopener" onclick="gtag_report_conversion();">Réserver</a>
   </div>
@@ -1096,6 +1090,7 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
     <span>23 rue de la Victoire, 75009 Paris</span>
     <a href="mailto:contact@jacqueline-restaurant.com">contact@jacqueline-restaurant.com</a>
     <a href="https://www.instagram.com/jacqueline_restaurantparis/" target="_blank" rel="noopener">Instagram</a>
+    <a href="en/" hreflang="en" lang="en" data-lang="en">English version</a>
   </div>
 </nav>
 
@@ -1213,21 +1208,6 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
         </div>
       </div>
     </div>
-    <!-- le film : Gustave Migdal raconte Jacqueline (sous-titres français incrustés à l’image) -->
-    <div class="wrap chef-film">
-      <div class="chef-film-txt" data-reveal>
-        <span class="label eyebrow">Le film</span>
-        <h3 class="chef-film-t">Jacqueline, racontée par Gustave&nbsp;Migdal</h3>
-        <p class="text">La flamme, les séquences, une équipe jeune et une maison à taille humaine&nbsp;; et, en filigrane, Jacqueline, la grand-mère du chef, qui lui a transmis le goût du goût.</p>
-        <p class="chef-film-d label">Film · 1&nbsp;min&nbsp;10 · son</p>
-      </div>
-      <figure class="chef-film-v" data-reveal>
-        <video id="chef-film" playsinline preload="none" width="1080" height="1920" poster="assets/img/gustave-migdal-poster.jpg" aria-label="Film : Gustave Migdal présente le restaurant Jacqueline">
-          <source src="assets/video/gustave-migdal.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="chef-film-play" aria-controls="chef-film"><span class="chef-film-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="label">Voir le film</span></button>
-      </figure>
-    </div>
   </section>
 
   <!-- ============ GALERIE : photographies et boucle vidéo ============ -->
@@ -1260,8 +1240,9 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
       <span class="label eyebrow" data-reveal>La maison</span>
       <h2 class="h2" data-reveal>Une salle intime, au cœur du 9<sup>e</sup></h2>
       <div class="maison-grid">
-        <figure class="ph" data-ink="photo" data-src="assets/img/salle-banquette.webp" data-paper="239,233,223" data-once><picture><source srcset="assets/img/salle-banquette-s.webp 640w, assets/img/salle-banquette.webp 933w" sizes="(max-width: 760px) 46vw, 40vw" type="image/webp"><img src="assets/img/salle-banquette.jpg" srcset="assets/img/salle-banquette-s.jpg 640w, assets/img/salle-banquette.jpg 933w" sizes="(max-width: 760px) 46vw, 40vw" alt="La banquette rose et les tables de marbre du restaurant Jacqueline" loading="lazy" width="933" height="1400"></picture></figure>
-        <figure class="ph" data-ink="photo" data-src="assets/img/facade.webp" data-paper="239,233,223" data-once><picture><source srcset="assets/img/facade-s.webp 640w, assets/img/facade.webp 933w" sizes="(max-width: 760px) 46vw, 40vw" type="image/webp"><img src="assets/img/facade.jpg" srcset="assets/img/facade-s.jpg 640w, assets/img/facade.jpg 933w" sizes="(max-width: 760px) 46vw, 40vw" alt="Façade du restaurant Jacqueline, 23 rue de la Victoire, Paris 9e" loading="lazy" width="933" height="1400"></picture></figure>
+        <figure class="ph" data-ink="photo" data-src="assets/img/salle-banquette.webp" data-paper="239,233,223" data-once><picture><source srcset="assets/img/salle-banquette-s.webp 640w, assets/img/salle-banquette.webp 933w" sizes="(max-width: 760px) 36vw, 30vw" type="image/webp"><img src="assets/img/salle-banquette.jpg" srcset="assets/img/salle-banquette-s.jpg 640w, assets/img/salle-banquette.jpg 933w" sizes="(max-width: 760px) 36vw, 30vw" alt="La banquette rose et les tables de marbre du restaurant Jacqueline" loading="lazy" width="933" height="1400"></picture></figure>
+        <figure class="maison-film" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="720" height="1280" poster="assets/img/maison-film-poster.jpg" data-mp4="assets/video/maison-film.mp4" data-mp4-m="assets/video/maison-film-m.mp4"></video></figure>
+        <figure class="ph" data-ink="photo" data-src="assets/img/facade.webp" data-paper="239,233,223" data-once><picture><source srcset="assets/img/facade-s.webp 640w, assets/img/facade.webp 933w" sizes="(max-width: 760px) 36vw, 30vw" type="image/webp"><img src="assets/img/facade.jpg" srcset="assets/img/facade-s.jpg 640w, assets/img/facade.jpg 933w" sizes="(max-width: 760px) 36vw, 30vw" alt="Façade du restaurant Jacqueline, 23 rue de la Victoire, Paris 9e" loading="lazy" width="933" height="1400"></picture></figure>
       </div>
     </div>
   </section>
@@ -1292,7 +1273,7 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
   <svg class="foot-mark" viewBox="0 0 2182.14 347.73" aria-hidden="true"><use href="#wordmark" fill="currentColor"/></svg>
   <p class="foot-evin">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
   <div class="foot-legal label">
-    <span>© 2026 Jacqueline · <a id="presse" href="presse.html" aria-label="Presse de Jacqueline">Presse</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-cookies>Gestion des cookies</a></span>
+    <span>© 2026 Jacqueline · <a id="presse" href="presse.html" aria-label="Presse de Jacqueline">Presse</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-cookies>Gestion des cookies</a> · <a href="en/" hreflang="en" lang="en" data-lang="en">English</a></span>
     <span>Design, illustrations &amp; photographies : Fabrizio Verrecchia — Studio_18h22</span>
   </div>
 </footer>
@@ -2659,26 +2640,26 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
   if(location.hash===linked) show();
 })();
 </script>
-<!-- ============ SCRIPT FILM DU CHEF : lecture avec le son au clic, pause hors de l’écran ============ -->
+<!-- ============ SCRIPT FILM DE LA MAISON : boucle muette, lancée à l’écran, en pause ailleurs ============ -->
 <script>
 (function(){
   "use strict";
-  var v = document.getElementById("chef-film");
-  if(!v) return;
-  var box = v.closest(".chef-film"), btn = box.querySelector(".chef-film-play");
-  btn.addEventListener("click", function(){
-    v.controls = true; v.muted = false;
-    var p = v.play(); if(p && p.catch) p.catch(function(){});
-  });
-  var root = document.documentElement;
-  // pendant la lecture, la barre « Réserver » s’efface pour libérer les commandes du film
-  v.addEventListener("play", function(){ box.classList.add("is-playing"); root.classList.add("film-on"); });
-  v.addEventListener("pause", function(){ root.classList.remove("film-on"); });
-  v.addEventListener("ended", function(){ box.classList.remove("is-playing"); root.classList.remove("film-on"); v.controls = false; v.currentTime = 0; v.load(); });
-  // le film se met en pause dès qu’il quitte l’écran
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && !v.paused) v.pause(); }); }, { threshold:0.15 }).observe(v);
-  }
+  var v = document.querySelector(".maison-film video");
+  if(!v || !("IntersectionObserver" in window)) return;
+  // mouvement réduit demandé : l’image fixe suffit
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var set = false;
+  v.muted = true;
+  new IntersectionObserver(function(es){
+    if(es[0].isIntersecting){
+      if(!set){
+        set = true;
+        // fichier plus léger sur téléphone
+        v.src = window.matchMedia("(max-width: 760px)").matches ? v.dataset.mp4M : v.dataset.mp4;
+      }
+      var p = v.play(); if(p && p.catch) p.catch(function(){});
+    } else if(set) v.pause();
+  }, { rootMargin:"150px" }).observe(v.parentNode);
 })();
 </script>
 
