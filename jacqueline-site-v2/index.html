@@ -660,6 +660,22 @@ function gtag_report_conversion(url) {
   .chef-press .label:hover{text-decoration:underline;text-underline-offset:.28em;}
   .chef-press a:focus-visible{outline:2px solid var(--bourgogne);outline-offset:4px;}
   @media (max-width: 860px){ .chef-grid{grid-template-columns:1fr;} .chef-grid .ph{max-width:30rem;} }
+  /* le film du chef : format vertical d’origine (9:16), image et couleurs intactes */
+  .chef-film{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem, 7vw, 7rem);align-items:center;margin-top:clamp(4rem, 9vw, 8rem);}
+  .chef-film-txt{max-width:30rem;justify-self:end;}
+  .chef-film-t{font-weight:400;font-style:italic;font-size:clamp(1.45rem, 2.3vw, 2rem);line-height:1.25;margin:.2rem 0 1.2rem;text-wrap:balance;}
+  .chef-film-d{margin-top:1.4rem;color:var(--bourgogne);font-size:.66rem;}
+  .chef-film-v{position:relative;width:min(100%, 25rem, calc(82svh * 9 / 16));aspect-ratio:9 / 16;background:#1d1311;overflow:hidden;}
+  .chef-film-v video{display:block;width:100%;height:100%;object-fit:cover;background:#1d1311;}
+  .chef-film-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;border:0;cursor:pointer;color:#fff9ed;background:linear-gradient(to top, rgba(29,12,8,.55), rgba(29,12,8,0) 55%);transition:opacity .45s ease;}
+  .chef-film-play .label{font-size:.7rem;letter-spacing:.22em;text-shadow:0 1px 8px rgba(20,8,4,.6);}
+  .chef-film-ico{display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;border:1px solid rgba(255,249,237,.75);background:rgba(106,31,27,.55);backdrop-filter:blur(3px);transition:transform .5s var(--ease), background .3s;}
+  .chef-film-ico svg{margin-left:3px;}
+  .chef-film-play:hover .chef-film-ico{transform:scale(1.06);background:rgba(106,31,27,.8);}
+  .chef-film-play:focus-visible{outline:2px solid #fff9ed;outline-offset:-6px;}
+  .chef-film.is-playing .chef-film-play{opacity:0;pointer-events:none;}
+  .film-on .book-bar{transform:translateY(calc(100% + 2rem)) !important;}
+  @media (max-width: 860px){ .chef-film{grid-template-columns:1fr;gap:2rem;} .chef-film-txt{justify-self:start;} .chef-film-v{justify-self:center;width:min(100%, 24rem, calc(84svh * 9 / 16));} }
 
   /* ============ GALERIE ============ */
   /* carrousel photo : même bande que les séquences, sur le papier */
@@ -1196,6 +1212,21 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
           <a class="label" href="presse.html">Revue de presse <span aria-hidden="true">→</span></a>
         </div>
       </div>
+    </div>
+    <!-- le film : Gustave Migdal raconte Jacqueline (sous-titres français incrustés à l’image) -->
+    <div class="wrap chef-film">
+      <div class="chef-film-txt" data-reveal>
+        <span class="label eyebrow">Le film</span>
+        <h3 class="chef-film-t">Jacqueline, racontée par Gustave&nbsp;Migdal</h3>
+        <p class="text">La flamme, les séquences, une équipe jeune et une maison à taille humaine&nbsp;; et, en filigrane, Jacqueline, la grand-mère du chef, qui lui a transmis le goût du goût.</p>
+        <p class="chef-film-d label">Film · 1&nbsp;min&nbsp;10 · son</p>
+      </div>
+      <figure class="chef-film-v" data-reveal>
+        <video id="chef-film" playsinline preload="none" width="1080" height="1920" poster="assets/img/gustave-migdal-poster.jpg" aria-label="Film : Gustave Migdal présente le restaurant Jacqueline">
+          <source src="assets/video/gustave-migdal.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="chef-film-play" aria-controls="chef-film"><span class="chef-film-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="label">Voir le film</span></button>
+      </figure>
     </div>
   </section>
 
@@ -2628,5 +2659,28 @@ html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overfl
   if(location.hash===linked) show();
 })();
 </script>
+<!-- ============ SCRIPT FILM DU CHEF : lecture avec le son au clic, pause hors de l’écran ============ -->
+<script>
+(function(){
+  "use strict";
+  var v = document.getElementById("chef-film");
+  if(!v) return;
+  var box = v.closest(".chef-film"), btn = box.querySelector(".chef-film-play");
+  btn.addEventListener("click", function(){
+    v.controls = true; v.muted = false;
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  });
+  var root = document.documentElement;
+  // pendant la lecture, la barre « Réserver » s’efface pour libérer les commandes du film
+  v.addEventListener("play", function(){ box.classList.add("is-playing"); root.classList.add("film-on"); });
+  v.addEventListener("pause", function(){ root.classList.remove("film-on"); });
+  v.addEventListener("ended", function(){ box.classList.remove("is-playing"); root.classList.remove("film-on"); v.controls = false; v.currentTime = 0; v.load(); });
+  // le film se met en pause dès qu’il quitte l’écran
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && !v.paused) v.pause(); }); }, { threshold:0.15 }).observe(v);
+  }
+})();
+</script>
+
 </body>
 </html>
