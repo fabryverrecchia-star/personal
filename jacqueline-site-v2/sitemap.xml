@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jacqueline-restaurant.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://jacqueline-restaurant.com/assets/img/hero-salle.jpg</image:loc></image:image>
     <image:image><image:loc>https://jacqueline-restaurant.com/assets/img/chef.jpg</image:loc></image:image>
     <image:image><image:loc>https://jacqueline-restaurant.com/assets/img/salle-banquette.jpg</image:loc></image:image>
@@ -20,6 +20,6 @@
   </url>
   <url>
     <loc>https://jacqueline-restaurant.com/presse.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

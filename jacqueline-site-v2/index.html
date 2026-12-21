@@ -10,6 +10,7 @@
 -->
 <html lang="fr" class="is-loading">
 <head>
+<meta charset="UTF-8">
 <!-- Balise Google (Consent Mode v2) : tout est refusé par défaut ; gtm.js n’est chargé
      par le bandeau cookies qu’une fois l’accord du visiteur donné -->
 <script>
@@ -39,7 +40,6 @@ function gtag_report_conversion(url) {
 }
 </script>
 <!-- ============ MÉTADONNÉES, RÉFÉRENCEMENT, PARTAGE ============ -->
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jacqueline · Restaurant du chef Gustave Migdal · Paris 9e</title>
 <meta name="description" content="Jacqueline, restaurant du chef Gustave Migdal, 23 rue de la Victoire, Paris 9e. Menus en séquences, accords mets et vins. Réservez en ligne.">
@@ -72,7 +72,64 @@ function gtag_report_conversion(url) {
 <script>document.documentElement.classList.add("js");if(window.matchMedia("(max-width: 760px)").matches)document.documentElement.classList.add("lite");</script>
 <!-- données structurées Restaurant (schema.org) pour Google et les assistants de recherche -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Jacqueline","description":"Chez Jacqueline, Gustave Migdal propose une cuisine gastronomique française contemporaine, ancrée dans ses fondamentaux et attachée aux produits et aux saisons. Il élargit librement sa palette de saveurs par le jeu des cuissons, notamment la flamme, le grillé et le fumé, des sauces et des bouillons, en puisant aussi dans les ingrédients et condiments d'Asie pour enrichir ses accords.\n\nMais c'est surtout dans l'assiette que sa cuisine révèle sa personnalité : des produits parfois très simples, des accords inattendus, une remarquable justesse des goûts et cette capacité à transformer la surprise en un plaisir gourmand qui suscite l'émotion.\n\nLe repas se découvre en séquences, dans une salle intimiste, chaleureuse et élégante, ouverte sur la cuisine, où l'attention portée aux convives s'accompagne d'une atmosphère décontractée, sans formalisme.","url":"https://jacqueline-restaurant.com/","email":"contact@jacqueline-restaurant.com","telephone":"+33 1 88 61 14 25","contactPoint":{"@type":"ContactPoint","telephone":"+33 1 88 61 14 26"},"servesCuisine":["Française","Cuisine de saison"],"founder":{"@type":"Person","name":"Gustave Migdal","jobTitle":"Chef"},"menu":"https://jacqueline-restaurant.com/#carte","address":{"@type":"PostalAddress","streetAddress":"23 rue de la Victoire","postalCode":"75009","addressLocality":"Paris","addressCountry":"FR"},"acceptsReservations":"https://bookings.zenchef.com/results?rid=388647&pid=1001","image":"https://jacqueline-restaurant.com/assets/img/hero-salle.jpg","logo":"https://jacqueline-restaurant.com/apple-touch-icon.png","priceRange":"€€€","hasMenu":"https://jacqueline-restaurant.com/assets/menu-jacqueline.pdf","sameAs":["https://www.instagram.com/jacqueline_restaurantparis/"]}
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Jacqueline",
+  "description": "Chez Jacqueline, Gustave Migdal propose une cuisine gastronomique française contemporaine, ancrée dans ses fondamentaux et attachée aux produits et aux saisons. Il élargit librement sa palette de saveurs par le jeu des cuissons, notamment la flamme, le grillé et le fumé, des sauces et des bouillons, en puisant aussi dans les ingrédients et condiments d'Asie pour enrichir ses accords.\n\nMais c'est surtout dans l'assiette que sa cuisine révèle sa personnalité : des produits parfois très simples, des accords inattendus, une remarquable justesse des goûts et cette capacité à transformer la surprise en un plaisir gourmand qui suscite l'émotion.\n\nLe repas se découvre en séquences, dans une salle intimiste, chaleureuse et élégante, ouverte sur la cuisine, où l'attention portée aux convives s'accompagne d'une atmosphère décontractée, sans formalisme.",
+  "url": "https://jacqueline-restaurant.com/",
+  "email": "contact@jacqueline-restaurant.com",
+  "telephone": "+33 1 88 61 14 25",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+33 1 88 61 14 26"
+  },
+  "servesCuisine": [
+    "Française",
+    "Cuisine de saison"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Gustave Migdal",
+    "jobTitle": "Chef"
+  },
+  "menu": "https://jacqueline-restaurant.com/#carte",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "23 rue de la Victoire",
+    "postalCode": "75009",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "acceptsReservations": "https://bookings.zenchef.com/results?rid=388647&pid=1001",
+  "image": "https://jacqueline-restaurant.com/assets/img/hero-salle.jpg",
+  "logo": "https://jacqueline-restaurant.com/apple-touch-icon.png",
+  "priceRange": "€€€",
+  "hasMenu": "https://jacqueline-restaurant.com/assets/menu-jacqueline.pdf",
+  "sameAs": [
+    "https://www.instagram.com/jacqueline_restaurantparis/"
+  ],
+  "@id": "https://jacqueline-restaurant.com/#restaurant",
+  "subjectOf": {
+    "@type": "CollectionPage",
+    "@id": "https://jacqueline-restaurant.com/presse.html#page",
+    "url": "https://jacqueline-restaurant.com/presse.html",
+    "name": "Jacqueline dans la presse"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://jacqueline-restaurant.com/#site",
+  "name": "Jacqueline",
+  "url": "https://jacqueline-restaurant.com/",
+  "inLanguage": "fr-FR",
+  "about": {
+    "@id": "https://jacqueline-restaurant.com/#restaurant"
+  }
+}
 </script>
 <!-- ============ FEUILLE DE STYLE ============ -->
 <style>
@@ -145,7 +202,10 @@ function gtag_report_conversion(url) {
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;scroll-padding-top:6.6rem;-webkit-text-size-adjust:100%;}
-  html.is-loading{overflow:hidden;}
+  html.js.is-loading{overflow:hidden;}
+  html:not(.js) .preloader{display:none;}
+  html:not(.js) .header{position:absolute;}
+  html:not(.js) .seq-card .illu img{opacity:1;}
   body{
     background:var(--papier);
     color:var(--encre);
@@ -336,6 +396,7 @@ function gtag_report_conversion(url) {
   .nav-open .nav li:nth-child(3) a{transition-delay:.37s;}
   .nav-open .nav li:nth-child(4) a{transition-delay:.43s;}
   .nav-open .nav li:nth-child(5) a{transition-delay:.49s;}
+  .nav-open .nav li:nth-child(6) a{transition-delay:.55s;}
   .nav-pic{
     position:absolute;
     right:var(--gutter);
@@ -589,6 +650,15 @@ function gtag_report_conversion(url) {
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   .chef-name{font-weight:400;font-family:'Belleza', sans-serif;font-size:clamp(1.05rem, 1.5vw, 1.3rem);letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.6rem;}
   .chef-quote{font-style:italic;font-size:clamp(1.3rem, 2vw, 1.7rem);line-height:1.35;margin-bottom:1.4rem;max-width:28rem;}
+  .chef-press{max-width:32rem;margin-top:1.5rem;}
+  .chef-press p{font-size:.98rem;line-height:1.55;font-style:italic;color:#57433c;text-wrap:balance;}
+  .chef-press cite{white-space:nowrap;}
+  .chef-press p a{color:var(--bourgogne);text-decoration:underline;text-decoration-color:rgba(106,31,27,.4);text-underline-offset:.18em;text-decoration-thickness:1px;}
+  .chef-press p a:hover{text-decoration-color:currentColor;}
+  .chef-press .label{display:inline-flex;align-items:center;gap:.55rem;min-height:2.25rem;margin-top:.35rem;color:var(--bourgogne);font-size:.69rem;letter-spacing:.16em;text-decoration:none;}
+  .chef-press .label span{font:1rem/1 Georgia,serif;letter-spacing:0;}
+  .chef-press .label:hover{text-decoration:underline;text-underline-offset:.28em;}
+  .chef-press a:focus-visible{outline:2px solid var(--bourgogne);outline-offset:4px;}
   @media (max-width: 860px){ .chef-grid{grid-template-columns:1fr;} .chef-grid .ph{max-width:30rem;} }
 
   /* ============ GALERIE ============ */
@@ -634,60 +704,6 @@ function gtag_report_conversion(url) {
   .foot-legal a:hover{color:var(--ivoire);border-color:var(--ivoire);}
   .foot-evin{position:relative;padding:1rem 0;font-size:.8rem;font-style:italic;color:rgba(217,206,183,.68);border-top:1px solid rgba(217,206,183,.12);}
   @media (max-width: 760px){ .foot-cols{grid-template-columns:1fr 1fr;row-gap:2.2rem;} .foot-legal{flex-direction:column;gap:.5rem;} }
-
-  /* ============ LA PRESSE ============
-     chaque publication : son nom, en grand et centré ; un aperçu de l’article
-     suit le pointeur au survol (ordinateur) et se place sous le titre (tactile) */
-  .press{padding-bottom:calc(var(--section) * .8);}
-  .pr-list{list-style:none;margin-top:clamp(2.5rem, 6vw, 4.5rem);border-top:1px solid rgba(74,22,19,.16);}
-  .pr-item{border-bottom:1px solid rgba(74,22,19,.16);}
-  .pr-link{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:clamp(1.8rem, 4.5vw, 3.2rem) 0;text-decoration:none;color:var(--encre);}
-  .pr-meta{color:var(--bourgogne);}
-  .pr-pub{font-family:'Newsreader', serif;font-weight:300;font-size:clamp(2.3rem, 8.4vw, 6.4rem);line-height:1;letter-spacing:-.02em;transition:color .5s ease, opacity .5s ease;}
-  .pr-title{font-family:'Newsreader', serif;font-style:italic;font-size:clamp(.98rem, 1.5vw, 1.15rem);line-height:1.4;color:var(--gris);max-width:34rem;}
-  .pr-list:hover .pr-pub{opacity:.32;}
-  .pr-list .pr-link:hover .pr-pub,.pr-list .pr-link:focus-visible .pr-pub{opacity:1;color:var(--bourgogne);}
-  .pr-link:focus-visible{outline:1px solid var(--bourgogne);outline-offset:-1px;}
-  .pr-more{margin-top:clamp(2.5rem, 6vw, 4rem);}
-  .pr-link{padding-bottom:1.1rem;}
-  .pr-quote{max-width:38rem;margin:0 auto;font-family:'Newsreader', serif;font-style:italic;font-size:clamp(1.05rem, 1.7vw, 1.3rem);line-height:1.5;color:var(--encre);}
-  .pr-quote p + p{margin-top:.5rem;}
-  .pr-src{padding:1.1rem 0 clamp(1.8rem, 4.5vw, 3.2rem);color:var(--gris);font-size:.62rem;}
-  .pr-src cite{font-style:normal;}
-  .pr-src a{color:var(--bourgogne);text-decoration:none;border-bottom:1px solid var(--rose);padding-bottom:1px;}
-  .pr-src a:hover{border-color:var(--bourgogne);}
-
-  /* l’aperçu : une petite page de journal — titre, photographie, chapeau, colonnes */
-  .pr-card{display:block;width:24rem;background:#fbf8f2;color:var(--encre);text-align:left;pointer-events:none;}
-  .pr-card-head{display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:.6rem;padding:.8rem .95rem .65rem;border-bottom:1px solid var(--encre);}
-  .pr-cat{overflow:hidden;text-overflow:ellipsis;min-width:0;font-family:'Belleza', sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);white-space:nowrap;}
-  .pr-logo{font-size:1rem;line-height:1;white-space:nowrap;}
-  .pr-logo--tribune{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:.92rem;letter-spacing:-.01em;}
-  .pr-logo--hardis{font-family:'Belleza', sans-serif;font-size:.86rem;letter-spacing:.3em;text-transform:uppercase;}
-  .pr-logo-img{display:block;height:1.55rem;width:auto;}
-  .pr-logo--bonbon{font-family:'Newsreader', serif;font-style:italic;font-weight:500;font-size:1.12rem;letter-spacing:-.02em;}
-  .pr-logo--figaro{font-family:Georgia, 'Times New Roman', serif;font-weight:700;font-size:1rem;letter-spacing:-.01em;}
-  .pr-logo--fdl{font-family:'Newsreader', serif;font-weight:500;font-size:.98rem;letter-spacing:.02em;text-transform:uppercase;}
-  .pr-logo--yonder{font-family:'Helvetica Neue', Arial, sans-serif;font-weight:700;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;}
-  .pr-card-img{display:block;aspect-ratio:4 / 3.4;overflow:hidden;background:#d8cfc2;}
-  .pr-card-img img{width:100%;height:100%;object-fit:cover;}
-  .pr-card-body{display:block;padding:.75rem .95rem 1rem;}
-  .pr-card-title{display:block;font-family:'Newsreader', serif;font-size:.98rem;line-height:1.25;margin-bottom:.7rem;}
-  .pr-card-body i{display:block;height:.26rem;margin-top:.42rem;background:rgba(43,33,30,.13);}
-  .pr-card-body i:nth-of-type(2){width:92%;}
-  .pr-card-body i:nth-of-type(3){width:64%;}
-
-  /* ordinateur : la carte flotte à côté du pointeur */
-  @media (hover: hover) and (pointer: fine){
-    .pr-card{position:fixed;left:0;top:0;z-index:40;opacity:0;visibility:hidden;transform:translate3d(var(--px,0), var(--py,0), 0) scale(.97);transition:opacity .35s ease, visibility 0s .35s, transform .5s var(--ease);}
-    .pr-link.is-hover .pr-card{opacity:1;visibility:visible;transform:translate3d(var(--px,0), var(--py,0), 0);transition:opacity .35s ease, visibility 0s 0s, transform .5s var(--ease);}
-  }
-  /* tactile : l’aperçu reste sous chaque titre, fixe dans la mise en page (aucun saut au défilement) */
-  @media not all and (hover: hover) and (pointer: fine){
-    .pr-card{width:min(22rem, 86vw);margin-top:1.2rem;}
-    .pr-list:hover .pr-pub{opacity:1;}
-  }
-  @media (prefers-reduced-motion: reduce){ .pr-card,.pr-pub{transition:none !important;} }
 
   /* ============ BARRE DE RÉSERVATION (MOBILE) ============ */
   .book-bar{display:none;}
@@ -870,6 +886,143 @@ function gtag_report_conversion(url) {
   html.js-failed{overflow:auto;}
   html.js-failed .preloader{display:none;}
   html.js-failed [data-reveal],html.js-failed .hero-title,html.js-failed .hero-bar{opacity:1 !important;transform:none !important;}
+  .foot a, .foot-legal a {white-space:nowrap}
+  .foot a:focus-visible, .foot-legal a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
+  @media(max-width:480px){.top{gap:.5rem}.top .logo{width:clamp(5.2rem,26vw,7rem)}.top .book{padding:.52rem .7rem;letter-spacing:.11em}}
+  /* Après la fermeture du cadeau, le voile qui s'estompe laisse passer le clic suivant. */
+  html:not(.gp-on) .gp-veil,.gp:not(.is-on){pointer-events:none}
+  @media(max-width:370px){.hero-bar a{padding-inline:.38rem;letter-spacing:.105em}}
+/* Dîner du 31 décembre — uniquement sur demande. */
+.eve-invite[hidden],.eve[hidden]{display:none!important}
+.eve-invite{
+  position:absolute;z-index:2;bottom:calc(6.6rem + env(safe-area-inset-bottom) + 2.8svh);
+  left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;
+  gap:.35rem;justify-content:center;text-decoration:none;color:#fff9ed;
+  min-height:44px;width:max-content;max-width:calc(100% - 1.8rem);padding:.5rem .3rem;
+  font:italic 400 clamp(1.13rem,1.52vw,1.48rem)/1.35 Newsreader,Georgia,serif;
+  text-shadow:0 1px 5px #271207,0 1px 22px #291602;white-space:nowrap;
+}
+.eve-invite::before{
+  content:"";position:absolute;inset:-1rem -3.4rem;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 62%,rgba(31,13,6,.64),rgba(31,13,6,.34) 42%,transparent 72%);
+}
+.eve-invite>span{border-bottom:1px solid rgba(255,244,218,.65);transition:border-color .28s}
+.eve-invite>span>span{padding:0 .14em}
+.eve-invite:hover>span{border-color:currentColor}
+.eve-invite:focus-visible{outline:2px solid #fff9ec;outline-offset:3px}
+.eve-star{color:#ffe0a2;filter:drop-shadow(0 1px 3px #5c3016);width:1.04em;height:1.2em}
+.js .eve-invite{opacity:0;pointer-events:none;transition:opacity 1.4s ease .58s}
+.is-ready .eve-invite,.js-failed .eve-invite{opacity:1;pointer-events:auto}
+.hero-media.ink-on~.eve-invite{transition-delay:1.05s}
+@media(max-width:760px){
+  .eve-invite{font-size:clamp(1.025rem,4.7vw,1.22rem);bottom:calc(6rem + 4svh + env(safe-area-inset-bottom));}
+}
+@media(max-height:610px){
+  .eve-invite{bottom:calc(5.35rem + env(safe-area-inset-bottom));gap:0}
+  .eve-star{display:none}
+}
+@media(max-width:345px){.eve-invite{font-size:1rem}}
+/* La carte illustrée s’ouvre comme un diptyque, puis sur une colonne sur téléphone. */
+.eve{
+  position:fixed;inset:0;margin:auto;padding:0;z-index:290;
+  border:0;background:#f7f3e8;color:var(--encre);text-align:center;
+  width:min(71rem,calc(100% - 4.5rem));max-width:none;max-height:none;
+  height:min(51.5rem,calc(100vh - 3.75rem));height:min(51.5rem,calc(100dvh - 3.75rem));
+  overflow:hidden;box-shadow:0 22px 110px rgba(27,8,2,.34)
+}
+.eve::backdrop{background:rgba(26,12,8,.74);backdrop-filter:blur(4px)}
+.eve:target:not(.eve-native):not([hidden]):not([open]){display:block;box-shadow:0 0 0 150vmax rgba(26,12,8,.74)}
+html:has(.eve[open]),html:has(.eve:target:not(.eve-native):not([hidden])){overflow:hidden}
+.eve-spread{
+  height:100%;display:grid;grid-template-columns:42% 58%;grid-template-rows:minmax(0,1fr) auto;
+  background:#f7f3e8;isolation:isolate
+}
+.eve-exit{display:grid;place-items:center;position:absolute;right:.7rem;top:.7rem;z-index:3;
+  width:2.8rem;height:2.8rem;border-radius:50%;color:var(--bourgogne);text-decoration:none;background:rgba(247,243,232,.94)}
+.eve-exit:hover{background:#e8dfd1}
+.eve a:focus-visible,.eve-inside:focus-visible,.eve-content:focus-visible{outline:2px solid var(--bourgogne);outline-offset:-3px}
+.eve-content{display:contents}
+.eve-cover,.eve-book{background:#eeebde}
+.eve-cover{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;
+  min-height:0;min-width:0;position:relative}
+.eve-art{flex:auto;min-height:0;position:relative;overflow:hidden;width:100%;margin-top:0;
+  mask-image:linear-gradient(to bottom,#000 92%,transparent)}
+.eve-art img{position:absolute;height:131.5%;width:100%;object-fit:cover;object-position:50% top;left:0;top:0}
+.eve-heading{padding:.3rem .6rem 0;flex:none;}
+.eve-heading time,.eve h2,.eve h3,.eve-link,.eve-print{
+  font-family:'Belleza',sans-serif;font-weight:400;text-transform:uppercase;
+}
+.eve-heading time{font-size:.92rem;line-height:1.5;letter-spacing:.24em;color:#85602d}
+.eve h2{color:var(--bourgogne);font-size:clamp(1.47rem,2.2vw,2.05rem);
+  line-height:1.32;letter-spacing:.18em;margin:.55rem -.18em 0 0}
+.eve-book{
+  grid-column:1;grid-row:2;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(.65rem,1.7vh,1.3rem);
+  padding:clamp(.68rem,1.65vh,1.25rem) 1rem clamp(1.5rem,4.2vh,3rem);
+}
+.eve-book p{font-size:1.08rem;font-weight:400;font-style:italic;line-height:1.45}
+.eve-book p span{font-size:1.25em;font-style:normal}
+.eve-link{display:inline-flex;align-items:center;justify-content:center;gap:.45em;font-size:.81rem;
+  text-decoration:none;line-height:1.3;letter-spacing:.145em;padding:.95rem 1.6rem .88rem;
+  background:var(--bourgogne);border-radius:3rem;color:#fff8e9;transition:background .22s}
+.eve-link:hover{background:var(--bourgogne-deep)}
+.eve .eve-link:focus-visible{outline-color:#fff8e9;outline-offset:-5px}
+.eve-inside{grid-column:2;grid-row:1/3;min-height:0;
+  overflow:auto;scrollbar-width:thin;scrollbar-color:#bca689 transparent;
+  overscroll-behavior:contain;display:flex;align-items:flex-start;
+  box-shadow:inset 12px 0 24px -24px #745735;border-left:1px solid #dcd5c6;
+  background:linear-gradient(102deg,#f3efe2,#f8f5eb 48%,#f6f2e7)
+}
+.eve-typeset{margin:auto;width:100%;padding:clamp(1.6rem,3.8vh,3rem) clamp(2.15rem,4vw,4.9rem) 1.4rem}
+.eve h3{margin:0 0 .36rem;font-size:clamp(.875rem,1.045vw,.98rem);
+  letter-spacing:.21em;line-height:1.35;color:var(--bourgogne)}
+.eve-course{margin-top:clamp(.98rem,2.3vh,1.6rem)}
+.eve-aperitif::after{content:"";display:block;width:2rem;height:1px;background:#b49b73;
+  margin:clamp(.75rem,1.8vh,1.4rem) auto .1rem}
+.eve-course p{font-size:clamp(1.025rem,1.32vw,1.2rem);line-height:1.31;text-wrap:balance;font-weight:400}
+.eve-terms{font-size:.93rem;line-height:1.3;font-style:italic;color:#685d4b;text-wrap:balance;margin:clamp(1.1rem,2.65vh,2rem) auto 0}
+.eve-print{display:inline-flex;justify-content:center;align-items:center;gap:.58rem;
+  color:var(--bourgogne);font-size:.775rem;letter-spacing:.155em;text-decoration:none;min-height:2.65rem;margin-top:.35rem}
+.eve-print:hover{text-decoration:underline;text-underline-offset:.4em}
+@media(min-width:881px) and (max-height:740px){
+ .eve{height:calc(100dvh - 2.3rem)} .eve-typeset{padding:1.22rem 2.45rem .8rem}
+ .eve-course{margin-top:.88rem}.eve-course p{font-size:1.03rem;line-height:1.26}
+ .eve h3{margin-bottom:.28rem}.eve-terms{margin-top:1.1rem}
+ .eve-book{padding-bottom:1.5rem}.eve h2{font-size:clamp(1.46rem,1.96vw,1.8rem)}
+}
+@media(max-width:880px),(max-height:585px){
+  .eve{height:100vh;height:100dvh;width:100vw}
+  .eve-spread{display:flex;flex-direction:column;background:#f7f3e8}
+  .eve-exit{right:calc(.48rem + env(safe-area-inset-right));top:calc(.48rem + env(safe-area-inset-top));box-shadow:0 1px 12px rgba(69,30,10,.065)}
+  .eve-content{display:block;flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+  .eve-cover{padding-top:env(safe-area-inset-top);background:linear-gradient(#efecdd,#f7f3e8)}
+  .eve-art{height:clamp(12.25rem,32svh,19.5rem);max-width:26rem;
+    mask-image:linear-gradient(to bottom,black 90%,transparent)}
+  .eve-art img{object-fit:contain;object-position:50% top;width:200%;max-width:none;left:-50%;height:131%;mask-image:linear-gradient(to right,transparent 25%,black 32% 68%,transparent 75%)}
+  .eve-heading{padding-top:.18rem}
+  .eve h2{font-size:clamp(1.4rem,5.7vw,1.7rem);line-height:1.25;letter-spacing:.165em;margin-top:.42rem}
+  .eve-heading time{font-size:.88rem;letter-spacing:.2em}
+  .eve-inside{display:block;overflow:visible;background:none;box-shadow:none;border:0}
+  .eve-typeset{padding:0 1rem 1.2rem;max-width:37rem}
+  .eve-aperitif::before{content:"";display:block;width:2rem;height:1px;background:#b49b73;margin:1.35rem auto 1.45rem}
+  .eve-aperitif::after{display:none}
+  .eve-course{margin:1.45rem auto}
+  .eve-course p{line-height:1.36;font-size:clamp(1rem,4.4vw,1.17rem)}
+  .eve-course p+p{margin-top:.15rem}
+  .eve h3{font-size:.9rem}
+  .eve-terms{max-width:19rem}
+  .eve-book{padding:.82rem max(1.1rem,env(safe-area-inset-right)) calc(.82rem + env(safe-area-inset-bottom)) max(1.1rem,env(safe-area-inset-left));
+    flex:none;display:flex;flex-direction:row;align-items:center;justify-content:center;
+    border-top:1px solid #dfd6c6;background-color:#f1ede0;gap:1.9rem}
+  .eve-book p{font-size:1.03rem;line-height:1.2}
+  .eve-link{padding:.9rem 1.45rem;min-height:2.82rem}
+}
+@media(max-width:560px){
+  .eve-book{justify-content:space-between;gap:.5rem}
+  .eve-link span{display:none}.eve-link{min-width:40%;font-size:.84rem}
+}
+@media(max-width:359px){.eve-book p span{display:block}.eve-book p{text-align:left}.eve-invite{font-size:.985rem}}
+@media(prefers-reduced-motion:reduce){.js .eve-invite{transition:none}}
 </style>
 </head>
 <body>
@@ -919,9 +1072,8 @@ function gtag_report_conversion(url) {
     <li><a href="#sequences">Les séquences <span>02</span></a></li>
     <li><a href="#carte" data-open-carte="menu">La carte &amp; les vins <span>03</span></a></li>
     <li><a href="#chef">Le chef <span>04</span></a></li>
-    <li><a href="#presse">La presse <span>05</span></a></li>
-    <li><a href="#infos">Infos &amp; réservation <span>06</span></a></li>
-    <li><a href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_45e90ce2-3bd6-40c4-be2a-33f731c5031b&amp;language=fr&amp;primary-color=8b251d" target="_blank" rel="noopener">Bon cadeau <span>07</span></a></li>
+    <li><a href="#infos">Infos &amp; réservation <span>05</span></a></li>
+    <li><a href="https://shop.zenchef.com/?active-collection=vouchers&amp;collections=vouchers&amp;shop-id=sh_45e90ce2-3bd6-40c4-be2a-33f731c5031b&amp;language=fr&amp;primary-color=8b251d" target="_blank" rel="noopener">Bon cadeau <span>06</span></a></li>
   </ul>
   <svg class="nav-pic" viewBox="0 0 307.11 470.75" aria-hidden="true"><use href="#monogram" fill="currentColor"/></svg>
   <div class="nav-foot label">
@@ -947,6 +1099,10 @@ function gtag_report_conversion(url) {
       <h1>Jacqueline<span class="sr-only">, restaurant du chef Gustave Migdal, Paris 9e</span></h1>
       <p>par Gustave Migdal<br>23 rue de la Victoire</p>
     </div>
+    <a class="eve-invite" id="eve-invite" href="#saint-sylvestre" aria-haspopup="dialog" aria-controls="saint-sylvestre" aria-label="31 décembre, dîner de la Saint-Sylvestre. Découvrir le menu">
+      <svg class="eve-star" width="22" height="25" viewBox="0 0 24 30" aria-hidden="true"><path fill="currentColor" d="M12 0 13.4 12.5 20 7 15 13.7 24 15 15 16.3 20 23 13.4 17.5 12 30 10.6 17.5 4 23 9 16.3 0 15 9 13.7 4 7 10.6 12.5Z"/></svg>
+      <span>31 décembre <span aria-hidden="true">·</span> Dîner de la Saint-Sylvestre</span>
+    </a>
     <nav class="hero-bar label" aria-label="Accès rapide">
       <a class="is-main" href="https://bookings.zenchef.com/results?rid=388647&amp;pid=1001" target="_blank" rel="noopener" onclick="gtag_report_conversion();">Réserver</a>
       <a href="#carte" data-open-carte="menu">La carte</a>
@@ -1035,6 +1191,10 @@ function gtag_report_conversion(url) {
         <h2 class="chef-name">Gustave Migdal</h2>
         <p class="chef-quote">« Une cuisine précise et sincère, qui laisse parler le produit. »</p>
         <p class="text">Avec Jacqueline, Gustave Migdal signe son adresse rue de la Victoire : une table intime où chaque séquence raconte un produit, un geste, une saison.</p>
+        <div class="chef-press">
+          <p>Jacqueline parmi les <a href="https://www.lefigaro.fr/gastronomie/les-20-meilleurs-restaurants-de-l-annee-2026-a-paris-20261217" target="_blank" rel="noopener noreferrer" aria-label="20 meilleures tables parisiennes de 2026, article du Figaro réservé aux abonnés, nouvel onglet">20&nbsp;meilleures tables parisiennes de&nbsp;2026</a><br> selon Emmanuel&nbsp;Rubin, <cite>Le&nbsp;Figaro</cite>.</p>
+          <a class="label" href="presse.html">Revue de presse <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1075,113 +1235,6 @@ function gtag_report_conversion(url) {
     </div>
   </section>
 
-  <!-- ============ LA PRESSE : articles, citations et liens ============ -->
-  <section class="section press center" id="presse" aria-labelledby="presse-t">
-    <div class="wrap">
-      <span class="label eyebrow" data-reveal>La presse</span>
-      <h2 class="h2" id="presse-t" data-reveal>Jacqueline dans la presse</h2>
-      <ul class="pr-list">
-      <li class="pr-item" data-reveal>
-        <article>
-          <a class="pr-link" href="https://www.lefigaro.fr/gastronomie/au-restaurant-parisien-jacqueline-un-diner-colin-maillard-qui-tombe-juste-20261022" target="_blank" rel="noopener" data-pr="figaro">
-            <span class="pr-meta label">Emmanuel Rubin · <time datetime="2026-10-23">23 octobre 2026</time></span>
-            <span class="pr-pub">Le Figaro</span>
-            <span class="pr-title">Jacqueline et son appétit colin-maillard</span>
-            <span class="pr-card" aria-hidden="true">
-              <span class="pr-card-head"><span class="pr-logo pr-logo--figaro">Le Figaro</span><span class="pr-cat">Figaroscope</span></span>
-              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-              <span class="pr-card-body"><span class="pr-card-title">Jacqueline et son appétit colin-maillard</span><i></i><i></i><i></i></span>
-            </span>
-          </a>
-          <blockquote class="pr-quote" cite="https://www.lefigaro.fr/gastronomie/au-restaurant-parisien-jacqueline-un-diner-colin-maillard-qui-tombe-juste-20261022"><p>«&nbsp;un sens de la composition, une sensibilité de technique&nbsp;»</p><p>«&nbsp;la fine flamme du barbecue binchotan&nbsp;»</p></blockquote>
-          <p class="pr-src label"><cite>Le Figaro</cite> · <a href="https://www.lefigaro.fr/gastronomie/au-restaurant-parisien-jacqueline-un-diner-colin-maillard-qui-tombe-juste-20261022" target="_blank" rel="noopener">Lire l’article</a></p>
-        </article>
-      </li>
-      <li class="pr-item" data-reveal>
-        <article>
-          <a class="pr-link" href="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien" target="_blank" rel="noopener" data-pr="tribune">
-            <span class="pr-meta label">François Simon · <time datetime="2026-12-06">6 décembre 2026</time></span>
-            <span class="pr-pub">La Tribune Dimanche</span>
-            <span class="pr-title">Jacqueline, la surprise du chef</span>
-            <span class="pr-card" aria-hidden="true">
-              <span class="pr-card-head"><span class="pr-logo pr-logo--tribune">La Tribune Dimanche</span><span class="pr-cat">N° 166</span></span>
-              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-              <span class="pr-card-body"><span class="pr-card-title">Jacqueline, la surprise du chef</span><i></i><i></i><i></i></span>
-            </span>
-          </a>
-          <blockquote class="pr-quote" cite="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien"><p>«&nbsp;des contrepoints servis en timbales à vous décrocher la mâchoire&nbsp;»</p><p>«&nbsp;de brefs silences témoignant d’une sincère émotion. Hautement recommandable.&nbsp;»</p></blockquote>
-          <p class="pr-src label"><cite>La Tribune Dimanche</cite> · <a href="https://www.latribune.fr/article/la-tribune-dimanche/culture-lifestyle/gastronomie-sorties/78144826972673/francois-simon-a-teste-pour-vous-jacqueline-dans-le-9e-arrondissement-parisien" target="_blank" rel="noopener">Lire l’article</a></p>
-        </article>
-      </li>
-      <li class="pr-item" data-reveal>
-        <article>
-          <a class="pr-link" href="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026" target="_blank" rel="noopener" data-pr="yonder">
-            <span class="pr-meta label">Adrien Juif · <time datetime="2026-12-11">11 décembre 2026</time></span>
-            <span class="pr-pub">Yonder</span>
-            <span class="pr-title">Les restaurants préférés de la rédaction en 2026</span>
-            <span class="pr-card" aria-hidden="true">
-              <span class="pr-card-head"><span class="pr-logo pr-logo--yonder">Yonder</span><span class="pr-cat">Sélection 2026</span></span>
-              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-              <span class="pr-card-body"><span class="pr-card-title">Les restaurants préférés de la rédaction en 2026</span><i></i><i></i><i></i></span>
-            </span>
-          </a>
-          <blockquote class="pr-quote" cite="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026"><p>«&nbsp;Le programme pourrait sembler sage&nbsp;; les associations révèlent une personnalité déjà bien affirmée.&nbsp;»</p><p>«&nbsp;un repas qui nous a bien bluffés&nbsp;»</p></blockquote>
-          <p class="pr-src label"><cite>Yonder</cite> · <a href="https://www.yonder.fr/les-tops/restaurants/meilleurs-restaurants-yonder-2026" target="_blank" rel="noopener">Lire l’article</a></p>
-        </article>
-      </li>
-      <li class="pr-item" data-reveal>
-        <article>
-          <a class="pr-link" href="https://lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/" target="_blank" rel="noopener" data-pr="bonbon">
-            <span class="pr-meta label">Maria Sumalla · <time datetime="2026-12-04">4 décembre 2026</time></span>
-            <span class="pr-pub">Le Bonbon</span>
-            <span class="pr-title">Bistrot corse, menu gastronomique, saveurs ouest-africaines… Voici 5 nouveaux restaurants coups de cœur où s’attabler en décembre à Paris</span>
-            <span class="pr-card" aria-hidden="true">
-              <span class="pr-card-head"><img class="pr-logo-img" src="assets/img/presse-le-bonbon.png" alt="Le Bonbon" width="252" height="80"><span class="pr-cat">Coups de cœur</span></span>
-              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-              <span class="pr-card-body"><span class="pr-card-title">Bistrot corse, menu gastronomique, saveurs ouest-africaines… Voici 5 nouveaux restaurants coups de cœur où s’attabler en décembre à Paris</span><i></i><i></i><i></i></span>
-            </span>
-          </a>
-          <blockquote class="pr-quote" cite="https://lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/"><p>«&nbsp;Une découverte en cinq temps pour le dîner, avec des associations inattendues, pleine de caractère et de nuances&nbsp;»</p></blockquote>
-          <p class="pr-src label"><cite>Le Bonbon</cite> · <a href="https://lebonbon.fr/paris/les-tops-food-et-drink/nouveaux-restaurants-coups-coeur-decembre-paris/" target="_blank" rel="noopener">Lire l’article</a></p>
-        </article>
-      </li>
-      <li class="pr-item" data-reveal>
-        <article>
-          <a class="pr-link" href="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026" target="_blank" rel="noopener" data-pr="fdl">
-            <span class="pr-meta label">Mathilde Bourge et Elide Achille · <time datetime="2026-12-04">4 décembre 2026</time></span>
-            <span class="pr-pub">Fine Dining Lovers</span>
-            <span class="pr-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span>
-            <span class="pr-card" aria-hidden="true">
-              <span class="pr-card-head"><span class="pr-logo pr-logo--fdl">Fine Dining Lovers</span><span class="pr-cat">Fin d’année</span></span>
-              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-              <span class="pr-card-body"><span class="pr-card-title">Les nouvelles adresses à découvrir en cette fin d’année 2026</span><i></i><i></i><i></i></span>
-            </span>
-          </a>
-          <blockquote class="pr-quote" cite="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026"><p>«&nbsp;une salle raffinée mais sans aucune ostentation&nbsp;»</p><p>«&nbsp;en suivant ses inspirations et le rythme des arrivages&nbsp;»</p></blockquote>
-          <p class="pr-src label"><cite>Fine Dining Lovers</cite> · <a href="https://www.finedininglovers.fr/explorer/articles/nouvelles-adresses-fin-2026" target="_blank" rel="noopener">Lire l’article</a></p>
-        </article>
-      </li>
-      <li class="pr-item" data-reveal>
-        <article>
-          <a class="pr-link" href="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/" target="_blank" rel="noopener" data-pr="hardis">
-            <span class="pr-meta label">Tristan Laffontas, fondateur de Club Pépites · <time datetime="2026-11-19">19 novembre 2026</time></span>
-            <span class="pr-pub">Les Hardis</span>
-            <span class="pr-title">Tristan de Club Pépites&nbsp;: le goût des autres</span>
-            <span class="pr-card" aria-hidden="true">
-              <span class="pr-card-head"><span class="pr-logo pr-logo--hardis">Les Hardis</span><span class="pr-cat">Entretien</span></span>
-              <span class="pr-card-img"><img alt="" loading="lazy" decoding="async" width="640" height="420"></span>
-              <span class="pr-card-body"><span class="pr-card-title">Tristan de Club Pépites&nbsp;: le goût des autres</span><i></i><i></i><i></i></span>
-            </span>
-          </a>
-          <blockquote class="pr-quote" cite="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/"><p>«&nbsp;ce qu’il a proposé dans son propre restaurant m’a bluffé&nbsp;»</p></blockquote>
-          <p class="pr-src label"><cite>Les Hardis</cite> · <a href="https://www.leshardis.com/2026/11/club-pepites-producteurs-chefs-interview/" target="_blank" rel="noopener">Lire l’article</a></p>
-        </article>
-      </li>
-      </ul>
-      <p class="pr-more" data-reveal><a class="pill pill--dark label" href="presse.html">Voir toute la presse</a></p>
-    </div>
-  </section>
-
   <!-- ============ RÉSERVATION ============ -->
   <section class="section reserve center" id="infos">
     <div class="wrap">
@@ -1208,7 +1261,7 @@ function gtag_report_conversion(url) {
   <svg class="foot-mark" viewBox="0 0 2182.14 347.73" aria-hidden="true"><use href="#wordmark" fill="currentColor"/></svg>
   <p class="foot-evin">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
   <div class="foot-legal label">
-    <span>© 2026 Jacqueline · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-cookies>Gestion des cookies</a></span>
+    <span>© 2026 Jacqueline · <a id="presse" href="presse.html" aria-label="Presse de Jacqueline">Presse</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="#" data-cookies>Gestion des cookies</a></span>
     <span>Design, illustrations &amp; photographies : Fabrizio Verrecchia — Studio_18h22</span>
   </div>
 </footer>
@@ -2314,44 +2367,6 @@ function gtag_report_conversion(url) {
 })();
 </script>
 
-<!-- ============ SCRIPT PRESSE : aperçus des articles ============ -->
-<script>
-(function(){
-  "use strict";
-  var links = Array.prototype.slice.call(document.querySelectorAll(".pr-link"));
-  if(!links.length) return;
-  // photos des aperçus : tirées au hasard parmi celles de la maison, à chaque visite
-  var pool = ["galerie-02","galerie-03","galerie-04","galerie-07","galerie-08","galerie-09","galerie-10","galerie-11","salle-banquette","facade","chef","hero-salle-m-s"];
-  for(var i = pool.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-  var webp = (function(){ try{ return document.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; }catch(e){ return false; } })();
-  links.forEach(function(a, n){
-    var img = a.querySelector(".pr-card-img img"), f = pool[n % pool.length];
-    var name = /-s$/.test(f) ? f : f + "-s";
-    img.src = "assets/img/" + name + (webp ? ".webp" : ".jpg");
-  });
-
-  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  // ordinateur : la carte suit le pointeur
-  links.forEach(function(a, n){
-    var card = a.querySelector(".pr-card"), raf = 0, mx = 0, my = 0;
-    function place(){
-      raf = 0;
-      var w = card.offsetWidth, h = card.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
-      var x = mx + 28, y = my - h * .55;
-      if(x + w > vw - 16) x = mx - w - 28;
-      var hd = document.getElementById("header"), minY = (hd ? hd.getBoundingClientRect().bottom : 0) + 16;
-      y = Math.max(minY, Math.min(vh - h - 16, y));
-      card.style.setProperty("--px", x + "px"); card.style.setProperty("--py", y + "px");
-    }
-    a.addEventListener("mousemove", function(e){ if(!fine.matches) return; mx = e.clientX; my = e.clientY; if(!raf) raf = requestAnimationFrame(place); });
-    a.addEventListener("mouseenter", function(e){ if(!fine.matches) return; mx = e.clientX; my = e.clientY; place(); a.classList.add("is-hover"); });
-    a.addEventListener("mouseleave", function(){ a.classList.remove("is-hover"); });
-  });
-  window.addEventListener("scroll", function(){ links.forEach(function(a){ a.classList.remove("is-hover"); }); }, { passive:true });
-
-})();
-</script>
-
 <!-- ============ POPUP BON CADEAU ============
      au premier défilement ou après 6 secondes ; fermée, elle ne revient pas
      avant 14 jours (60 jours après un clic sur « Offrir ») -->
@@ -2399,7 +2414,8 @@ function gtag_report_conversion(url) {
   function busy(){
     var d = document.documentElement, b = document.body, ck = document.getElementById("ckb"), carte = document.getElementById("carte");
     return d.classList.contains("is-loading") || b.classList.contains("nav-open") || d.classList.contains("nav-open") ||
-      (ck && !ck.hidden) || (carte && carte.classList.contains("is-open"));
+      (ck && !ck.hidden) || (carte && carte.classList.contains("is-open")) ||
+      !!document.querySelector("#saint-sylvestre[open], .eve:target:not(.eve-native):not([hidden])");
   }
   function show(){
     if(shown) return;
@@ -2483,6 +2499,133 @@ function gtag_report_conversion(url) {
   });
   var c = read();
   if(c) apply(c); else open();
+})();
+</script>
+<dialog id="saint-sylvestre" class="eve" aria-labelledby="eve-title" aria-describedby="eve-date eve-price">
+  <div class="eve-spread">
+    <a class="eve-exit" href="#top" aria-label="Fermer le menu de la Saint-Sylvestre" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" width="25" height="25" aria-hidden="true"><path d="M4.6 4.6 19.4 19.4M4.6 19.4 19.4 4.6"/></svg>
+    </a>
+    <div class="eve-content" tabindex="0" role="region" aria-label="Détail du dîner du 31 décembre">
+      <header class="eve-cover">
+        <div class="eve-art"><img alt="La façade de Jacqueline à l’aquarelle" src="saint-sylvestre-2026.webp" width="1600" height="1200" loading="lazy" fetchpriority="low" decoding="async"></div>
+        <div class="eve-heading">
+          <time id="eve-date" datetime="2026-12-31">31 décembre 2026</time>
+          <h2 id="eve-title">Menu de la<br>Saint-Sylvestre</h2>
+        </div>
+      </header>
+      <div class="eve-inside">
+        <div class="eve-typeset">
+          <h3 class="eve-aperitif">Apéritifs</h3>
+          <div class="eve-course">
+            <h3>Séquence iode</h3>
+            <p>Chou brûlé, condiment nori, œufs de truite</p>
+            <p>Crème d’algues, navet mariné, capucine</p>
+            <p>Saint-Jacques, voile de seiche, gingembre</p>
+          </div>
+          <div class="eve-course">
+            <h3>Séquence végétale</h3>
+            <p>Topinambours confits, praliné, thé grillé</p>
+            <p>Infusion de topinambour, hojicha</p>
+          </div>
+          <div class="eve-course">
+            <h3>Séquence corsée</h3>
+            <p>Langoustines à la flamme, ssamjang, socarrat</p>
+            <p>Bœuf de Romain Leboeuf, 3 poivres, kosho de clémentine</p>
+            <p>Grattons de bœuf, consommé, kimchi</p>
+          </div>
+          <div class="eve-course">
+            <h3>Séquence fruitée</h3>
+            <p>Sudachi, pomme verte, laitue de mer</p>
+            <p>Crème aigrelette, sudachi, mélisse</p>
+          </div>
+          <div class="eve-course">
+            <h3>Séquence gourmande</h3>
+            <p>Ganache au chocolat fumé, caramel, miso blond</p>
+            <p>Glace vanille grillée, malt chocolat</p>
+            <p>Glace pop corn, cookie dough, streusel au pop corn et crémeux chocolat blanc</p>
+          </div>
+          <p class="eve-terms">Prix net TTC, service compris <span aria-hidden="true">·</span> Liste des allergènes disponible sur demande</p>
+          <a class="eve-print" href="menu-saint-sylvestre-2026.webp" download="Jacqueline-Menu-Saint-Sylvestre-31-12-2026.webp" aria-label="Télécharger le menu original, format A5, image WebP">
+            <svg width="15" height="17" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 1v12m-5-5 5 5 5-5M2 14v4h14v-4"/></svg>
+            Télécharger le menu
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="eve-book">
+      <p id="eve-price"><span>125&nbsp;€</span> par personne</p>
+      <a class="eve-link" onclick="gtag_report_conversion();" href="https://bookings.zenchef.com/results?rid=388647&amp;pid=1001&amp;day=2026-12-31" target="_blank" rel="noopener noreferrer" aria-label="Réserver le 31 décembre 2026 chez Jacqueline sur Zenchef, nouvel onglet">Réserver <span>le 31 décembre</span></a>
+    </div>
+  </div>
+</dialog>
+<script>
+(function(){
+  "use strict";
+  const entry = document.getElementById("eve-invite");
+  const modal = document.getElementById("saint-sylvestre");
+  const close = modal.querySelector(".eve-exit");
+  const linked = "#"+modal.id;
+  const cutoff = Date.parse("2027-01-01T00:00:00+01:00");
+  const scroll = modal.querySelector(".eve-content");
+  const food = modal.querySelector(".eve-inside");
+  const narrow = matchMedia("(max-width:880px),(max-height:585px)");
+  function keyboardTarget(){
+    food.tabIndex = !narrow.matches && food.scrollHeight > food.clientHeight+1 ? 0 : -1;
+    scroll.tabIndex = narrow.matches ? 0 : -1;
+  }
+  function cleanHash(){
+    if (location.hash===linked) {
+      try {history.replaceState(history.state,"",location.href.split("#")[0]);} catch(e){location.hash="top";}
+    }
+  }
+  function finish(){
+    if (modal.open) modal.close();
+    cleanHash();
+    if (!entry.hidden) entry.focus({preventScroll:true});
+  }
+  function retire(){
+    if (Date.now() < cutoff) return false;
+    entry.hidden=true;
+    if (modal.open) finish();
+    modal.hidden=true;
+    cleanHash();
+    return true;
+  }
+  if(retire())return;
+  function checkDate(){
+    if(!retire()) setTimeout(checkDate,Math.min(2147483000,Math.max(150,cutoff-Date.now()+150)));
+  }
+  checkDate();
+  window.addEventListener("pageshow",retire);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)retire();});
+  const cover = modal.querySelector(".eve-art img");
+  if(cover) cover.loading = "eager";
+  if(!modal.showModal) return;
+  modal.classList.add("eve-native");
+  function show(){
+    if(retire() || modal.open) return;
+    if(location.hash!==linked) {
+      try {history.replaceState(history.state,"",linked);} catch(e){}
+    }
+    modal.showModal();
+    food.scrollTop=0; scroll.scrollTop=0;
+    keyboardTarget();
+    requestAnimationFrame(keyboardTarget);
+  }
+  entry.addEventListener("click",function(e){
+    if (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();show();
+  });
+  modal.addEventListener("cancel",function(e){e.preventDefault();finish()});
+  close.addEventListener("click",function(e){e.preventDefault();finish()});
+  modal.addEventListener("click",function(e){if(e.target===modal)finish()});
+  window.addEventListener("resize",function(){if(modal.open)keyboardTarget()});
+  window.addEventListener("hashchange",function(){
+    if (location.hash===linked) show();
+    else if (modal.open) finish();
+  });
+  if(location.hash===linked) show();
 })();
 </script>
 </body>
