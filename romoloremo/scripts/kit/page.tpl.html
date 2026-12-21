@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>Kit de marque Romolo & Remo</title>
-<meta name="claude:search" content="Kit de marque de l'osteria Romolo & Remo : logotype, pictogramme de la louve, enfants, étendard, devise, clé et monogramme à copier ou télécharger en SVG et PNG, en six couleurs. Comprend la palette réduite (quatre couleurs principales, une secondaire, une d'appoint) avec HEX, RVB, CMJN et RAL, et les quatre RAL du chantier par surface pour l'architecte. Fond sable, rouge carmin, style brand book.">
+<meta name="claude:search" content="Kit de marque de l'osteria Romolo & Remo : logotype, pictogramme de la louve, enfants, étendard, devise, clé et monogramme à copier ou télécharger en SVG et PNG, en six couleurs. Comprend la palette réduite (quatre couleurs principales, une secondaire, une d'appoint) avec HEX, RVB et variables CSS, et les références RAL pour l'architecte. Fond sable, rouge carmin, style brand book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,12 +94,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
   <div class="wrap">
     <div>
       <h1>Romolo <i>&amp;</i> Remo<br>kit de marque</h1>
-      <p>Tous les éléments graphiques de l'Osteria Dinamica, en vectoriel (SVG) et en image (PNG transparent, 3000 px), en six couleurs. Avec la palette, ses RAL et les quatre RAL du chantier.</p>
+      <p>Tous les éléments graphiques de l'Osteria Dinamica, en vectoriel (SVG) et en image (PNG transparent, 3000 px), en six couleurs. Avec la palette écran et les références RAL pour l'architecte.</p>
       <div class="nav">
         <button class="btn fill" id="zip" hidden>Tout télécharger (.zip, 16 Mo)</button>
         <a class="btn" href="#elements">Éléments</a>
         <a class="btn" href="#couleurs">Couleurs</a>
-        <a class="btn" href="#surfaces">RAL du chantier</a>
+        <a class="btn" href="#surfaces">RAL architecte</a>
       </div>
       <p class="credit">Osteria del Sesto · Paris 6e<br>Direction artistique Fabrizio Verrecchia × Abysse Lab Paris<br>Architecture Laura Marchand · Studio_Utopia</p>
     </div>
@@ -118,7 +118,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <section class="band" id="couleurs" style="padding-top:0">
   <div class="wrap">
     <h2>Couleurs</h2>
-    <p class="lead">Quatre couleurs principales, une secondaire, une d'appoint. Les usages indiqués sont ceux de la direction artistique ; en intérieur, l'application est au choix de l'architecte. Cliquez sur une couleur pour copier son code HEX.</p>
+    <p class="lead">Quatre couleurs principales, une secondaire, une d'appoint. Valeurs écran (HEX, RVB). Cliquez sur une couleur pour copier son code HEX.</p>
     <div class="pal" id="pal"></div>
     <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-couleurs.csv" data-f="romoloremo-couleurs.csv" target="_blank" rel="noopener">Télécharger la palette (.csv)</a></p>
   </div>
@@ -126,17 +126,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 
 <section class="band" id="surfaces" style="padding-top:0">
   <div class="wrap">
-    <h2>Les 4 RAL du chantier</h2>
-    <p class="lead">Pour l'architecte : quatre références principales, plus le verde foresta en secondaire et le cherry en appoint. L'application en intérieur est laissée à son choix.</p>
+    <h2>Références RAL pour l'architecte</h2>
+    <p class="lead">Références à transmettre à l'architecte, qui gère l'application et les finitions.</p>
     <div class="four" id="surf"></div>
     <div class="extra" id="extra"></div>
     <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-ral-surfaces.csv" data-f="romoloremo-ral-surfaces.csv" target="_blank" rel="noopener">Télécharger les RAL (.csv)</a></p>
-    <div class="notes">
-      <div class="note"><h3>Le rosso carminio</h3><p>Aucun RAL ne le reproduit exactement. Le RAL Design 040 30 40 est le plus proche ; pour une fidélité parfaite, faire une teinte sur mesure à partir d'un échantillon du HEX #811200.</p></div>
-      <div class="note"><h3>Avant de commander</h3><ul><li>Valider chaque teinte sur nuancier physique RAL K7 et RAL Design System+.</li><li>Faire des échantillons A4 sur place, sous l'éclairage du lieu (2700 K) et en lumière du jour.</li><li>Les noms RAL Design sont officiellement en anglais : commander par le code, pas par le nom.</li><li>Les CMJN sont indicatifs : pour l'impression, faire une épreuve avec l'imprimeur.</li></ul></div>
-      
-    </div>
-  </div>
+      </div>
 </section>
 
 <section class="band" style="padding-top:0">
@@ -189,10 +184,9 @@ document.getElementById('pal').innerHTML = D.pal.map(p => `
   <div class="col ${p.role==='Principale'?'':'minor'}">
     <button class="chipc" data-hex="${p.hex}" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}" aria-label="Copier ${p.hex}"><span class="role">${esc(p.role)}</span>${esc(p.name)}</button>
     <dl>
-      <dt>RAL</dt><dd>${ralTxt(p.ral)}</dd>
       <dt>HEX</dt><dd>${p.hex}</dd>
-      <dt>RVB</dt><dd>${p.rgb.join(' ')}</dd>
-      <dt>CMJN</dt><dd>${p.cmyk.join(' ')} <span class="de">indicatif</span></dd>
+      <dt>RVB</dt><dd>rgb(${p.rgb.join(', ')})</dd>
+      <dt>CSS</dt><dd><code>--${p.name.toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').trim().replace(/ +/g,'-')}</code></dd>
       <dt>Usage DA</dt><dd>${esc(p.use)}</dd>
     </dl>
   </div>`).join('');
@@ -201,10 +195,9 @@ const P = Object.fromEntries(D.pal.map(p => [p.name, p]));
 document.getElementById('surf').innerHTML = D.surf.map(n => { const p = P[n]; return `
   <div class="rc">
     <div class="rh" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}"><span class="code">${esc(p.ral.code.replace('RAL ',''))}</span><span>${esc(p.ral.kind)} · ${esc(n)}</span></div>
-    <p class="small">Intérieur : selon le choix de l’architecte</p>
   </div>`; }).join('');
 document.getElementById('extra').innerHTML = D.extra.map(([n, role]) => { const p = P[n]; return `
-  <div class="ex"><span class="dot" style="background:${p.hex}"></span><div><strong>${esc(role)} · ${esc(n)} · ${esc(p.ral.code)}</strong><br><span class="small">Intérieur : selon le choix de l’architecte</span></div></div>`; }).join('');
+  <div class="ex"><span class="dot" style="background:${p.hex}"></span><div><strong>${esc(role)} · ${esc(n)} · ${esc(p.ral.code)}</strong></div></div>`; }).join('');
 
 let dl = null;
 const zb = document.getElementById('zip');

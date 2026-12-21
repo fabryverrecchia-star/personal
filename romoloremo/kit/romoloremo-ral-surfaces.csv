@@ -1,7 +1,7 @@
-﻿RAL;Couleur;Rôle;HEX;Application intérieure
-RAL 040 30 40;Rosso carminio;Principale;#811200;Selon le choix de l’architecte
-RAL 040 40 67;Terracotta;Principale;#BA3200;Selon le choix de l’architecte
-RAL 1015;Sand Dunes;Principale;#EFDBC0;Selon le choix de l’architecte
-RAL 9003;Blanc travertin;Principale;#F3F4F0;Selon le choix de l’architecte
-RAL 170 30 35;Verde foresta;Secondaire;#1A563D;Selon le choix de l’architecte
-RAL 010 30 40;Cherry;Appoint;#750831;Selon le choix de l’architecte
+﻿RAL;Couleur;Rôle;HEX
+RAL 040 30 40;Rosso carminio;Principale;#811200
+RAL 040 40 67;Terracotta;Principale;#BA3200
+RAL 1015;Sand Dunes;Principale;#EFDBC0
+RAL 9003;Blanc travertin;Principale;#F3F4F0
+RAL 170 30 35;Verde foresta;Secondaire;#1A563D
+RAL 010 30 40;Cherry;Appoint;#750831

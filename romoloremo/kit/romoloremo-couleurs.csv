@@ -1,7 +1,7 @@
-﻿Rôle;Couleur;Usage;HEX;RVB;CMJN (indicatif);RAL;Nom RAL;ΔE2000
-Principale;Rosso carminio;Couleur signature : logotype, blason, enseigne, menus et papeterie;#811200;129 18 0;0 86 100 49;RAL 040 30 40;Corrosion Red;6.8
-Principale;Terracotta;Pictogramme, illustrations, accents typographiques;#BA3200;186 50 0;0 73 100 27;RAL 040 40 67;China Red;4.5
-Principale;Sand Dunes;Fonds, papier des menus, logotype en négatif;#EFDBC0;239 219 192;0 8 20 6;RAL 1015;Ivoire clair;2.2
-Principale;Blanc travertin;Fonds clairs, respiration, supports numériques;#F3F4F0;243 244 240;0 0 2 4;RAL 9003;Blanc de sécurité;1.6
-Secondaire;Verde foresta;Identité de Remo : logotype, menus, signalétique de Remo;#1A563D;26 86 61;70 0 29 66;RAL 170 30 35;Trapper Green;2.2
-Appoint;Cherry;Touches ponctuelles : détails, étiquettes, carte des vins;#750831;117 8 49;0 93 58 54;RAL 010 30 40;Brown Magenta;3.4
+﻿Rôle;Couleur;Usage DA;HEX;RVB
+Principale;Rosso carminio;Couleur signature : logotype, blason, enseigne, menus et papeterie;#811200;rgb(129, 18, 0)
+Principale;Terracotta;Pictogramme, illustrations, accents typographiques;#BA3200;rgb(186, 50, 0)
+Principale;Sand Dunes;Fonds, papier des menus, logotype en négatif;#EFDBC0;rgb(239, 219, 192)
+Principale;Blanc travertin;Fonds clairs, respiration, supports numériques;#F3F4F0;rgb(243, 244, 240)
+Secondaire;Verde foresta;Identité de Remo : logotype, menus, signalétique de Remo;#1A563D;rgb(26, 86, 61)
+Appoint;Cherry;Touches ponctuelles : détails, étiquettes, carte des vins;#750831;rgb(117, 8, 49)

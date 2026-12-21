@@ -30,10 +30,10 @@ EXTRA = [('Verde foresta','Secondaire'),('Cherry','Appoint')]
 APP = 'Selon le choix de l’architecte'
 hx={p['name']:p for p in pal}
 with open('out/kit/romoloremo-couleurs.csv','w',newline='',encoding='utf-8-sig') as f:
-    w=csv.writer(f,delimiter=';');w.writerow(['Rôle','Couleur','Usage','HEX','RVB','CMJN (indicatif)','RAL','Nom RAL','ΔE2000'])
-    for p in pal: w.writerow([p['role'],p['name'],p['use'],p['hex'],' '.join(map(str,p['rgb'])),' '.join(map(str,p['cmyk'])),p['ral']['code'],p['ral']['name'],p['ral']['de']])
+    w=csv.writer(f,delimiter=';');w.writerow(['Rôle','Couleur','Usage DA','HEX','RVB'])
+    for p in pal: w.writerow([p['role'],p['name'],p['use'],p['hex'],'rgb('+', '.join(map(str,p['rgb']))+')'])
 with open('out/kit/romoloremo-ral-surfaces.csv','w',newline='',encoding='utf-8-sig') as f:
-    w=csv.writer(f,delimiter=';');w.writerow(['RAL','Couleur','Rôle','HEX','Application intérieure'])
-    for n in SURF: w.writerow([hx[n]['ral']['code'],n,'Principale',hx[n]['hex'],APP])
-    for n,role in EXTRA: w.writerow([hx[n]['ral']['code'],n,role,hx[n]['hex'],APP])
+    w=csv.writer(f,delimiter=';');w.writerow(['RAL','Couleur','Rôle','HEX'])
+    for n in SURF: w.writerow([hx[n]['ral']['code'],n,'Principale',hx[n]['hex']])
+    for n,role in EXTRA: w.writerow([hx[n]['ral']['code'],n,role,hx[n]['hex']])
 json.dump(dict(pal=pal,surf=SURF,extra=EXTRA,assets=json.load(open('meta.json'))),open('pagedata.json','w'),ensure_ascii=False)
