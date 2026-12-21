@@ -62,7 +62,7 @@ a{color:inherit}
 .rc{background:var(--card);border-radius:14px;overflow:hidden}
 .rh{padding:18px 18px 14px;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .rh .code{font-family:"Bodoni Moda",Georgia,serif;font-size:40px;line-height:1}
-.rc ul{margin:14px 0 0;padding:0 18px 0 36px;font-size:15px}.rc .small{padding:0 18px 16px;margin:10px 0 0}
+.rc ul{margin:14px 0 0;padding:0 18px 0 36px;font-size:15px}.rc .small{padding:0 18px 16px;margin:14px 0 0}
 .extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:16px}
 .ex{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px}.ex .dot{margin-top:4px;flex:none}
 .warn{color:var(--accent)}
@@ -118,7 +118,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <section class="band" id="couleurs" style="padding-top:0">
   <div class="wrap">
     <h2>Couleurs</h2>
-    <p class="lead">Quatre couleurs principales, une secondaire, une d'appoint. Une seule référence RAL par couleur : la plus proche. Cliquez sur une couleur pour copier son code HEX.</p>
+    <p class="lead">Quatre couleurs principales, une secondaire, une d'appoint. Les usages indiqués sont ceux de la direction artistique ; en intérieur, l'application est au choix de l'architecte. Cliquez sur une couleur pour copier son code HEX.</p>
     <div class="pal" id="pal"></div>
     <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-couleurs.csv" data-f="romoloremo-couleurs.csv" target="_blank" rel="noopener">Télécharger la palette (.csv)</a></p>
   </div>
@@ -127,14 +127,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <section class="band" id="surfaces" style="padding-top:0">
   <div class="wrap">
     <h2>Les 4 RAL du chantier</h2>
-    <p class="lead">Pour l'architecte : quatre références couvrent tout Romolo. Le verde foresta est réservé à Remo, le cherry aux touches.</p>
+    <p class="lead">Pour l'architecte : quatre références principales, plus le verde foresta en secondaire et le cherry en appoint. L'application en intérieur est laissée à son choix.</p>
     <div class="four" id="surf"></div>
     <div class="extra" id="extra"></div>
-    <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-ral-surfaces.csv" data-f="romoloremo-ral-surfaces.csv" target="_blank" rel="noopener">Télécharger les RAL du chantier (.csv)</a></p>
+    <p style="margin-top:20px"><a class="chip dl" href="kit/romoloremo-ral-surfaces.csv" data-f="romoloremo-ral-surfaces.csv" target="_blank" rel="noopener">Télécharger les RAL (.csv)</a></p>
     <div class="notes">
       <div class="note"><h3>Le rosso carminio</h3><p>Aucun RAL ne le reproduit exactement. Le RAL Design 040 30 40 est le plus proche ; pour une fidélité parfaite, faire une teinte sur mesure à partir d'un échantillon du HEX #811200.</p></div>
       <div class="note"><h3>Avant de commander</h3><ul><li>Valider chaque teinte sur nuancier physique RAL K7 et RAL Design System+.</li><li>Faire des échantillons A4 sur place, sous l'éclairage du lieu (2700 K) et en lumière du jour.</li><li>Les noms RAL Design sont officiellement en anglais : commander par le code, pas par le nom.</li><li>Les CMJN sont indicatifs : pour l'impression, faire une épreuve avec l'imprimeur.</li></ul></div>
-      <div class="note"><h3>Finitions</h3><ul><li>Murs : mat (moins de 5 GU) ou velours lessivable.</li><li>Menuiseries et métal : satiné 30–40 GU.</li><li>Radiateurs et grilles : même RAL et même brillance que le mur.</li></ul></div>
+      
     </div>
   </div>
 </section>
@@ -193,19 +193,18 @@ document.getElementById('pal').innerHTML = D.pal.map(p => `
       <dt>HEX</dt><dd>${p.hex}</dd>
       <dt>RVB</dt><dd>${p.rgb.join(' ')}</dd>
       <dt>CMJN</dt><dd>${p.cmyk.join(' ')} <span class="de">indicatif</span></dd>
-      <dt>Usage</dt><dd>${esc(p.use)}</dd>
+      <dt>Usage DA</dt><dd>${esc(p.use)}</dd>
     </dl>
   </div>`).join('');
 
 const P = Object.fromEntries(D.pal.map(p => [p.name, p]));
-document.getElementById('surf').innerHTML = D.surf.map(([n, ss, fi]) => { const p = P[n]; return `
+document.getElementById('surf').innerHTML = D.surf.map(n => { const p = P[n]; return `
   <div class="rc">
-    <div class="rh" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}"><span class="code">${esc(p.ral.code.replace('RAL ',''))}</span><span>RAL · ${esc(n)}</span></div>
-    <ul>${ss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="small">${esc(fi)}</p>
+    <div class="rh" style="background:${p.hex};color:${light(p.hex)?'#1a0d09':'#EFDBC0'}"><span class="code">${esc(p.ral.code.replace('RAL ',''))}</span><span>${esc(p.ral.kind)} · ${esc(n)}</span></div>
+    <p class="small">Intérieur : selon le choix de l’architecte</p>
   </div>`; }).join('');
-document.getElementById('extra').innerHTML = D.extra.map(([n, role, ss, fi]) => { const p = P[n]; return `
-  <div class="ex"><span class="dot" style="background:${p.hex}"></span><div><strong>${esc(role)} · ${esc(n)} · ${esc(p.ral.code)}</strong><br>${esc(ss)}<br><span class="small">${esc(fi)}</span></div></div>`; }).join('');
+document.getElementById('extra').innerHTML = D.extra.map(([n, role]) => { const p = P[n]; return `
+  <div class="ex"><span class="dot" style="background:${p.hex}"></span><div><strong>${esc(role)} · ${esc(n)} · ${esc(p.ral.code)}</strong><br><span class="small">Intérieur : selon le choix de l’architecte</span></div></div>`; }).join('');
 
 let dl = null;
 const zb = document.getElementById('zip');

@@ -1,7 +1,7 @@
-﻿RAL;Couleur;Rôle;Surfaces;Finition
-RAL 040 30 40;Rosso carminio;Principale;Devanture Romolo (12 rue Dauphine), encadrements, store / Soubassement 0–110 cm de la salle Romolo / Menuiseries intérieures, portes, plinthes / Ferronneries, appliques, piètements;Satiné 30–40 GU (bois, plâtre) · thermolaquage mat texturé (métal)
-RAL 040 40 67;Terracotta;Principale;Comptoir Romolo, faïence et zellige / Pictogramme peint et plaques de signalétique / Plafond de la loggia;Émaillé brillant (céramique) · mat (peinture)
-RAL 1015;Sand Dunes;Principale;Murs hauts et plafond de la salle Romolo / Lettrage et enseigne de la façade / Fonds de signalétique;Mat velouté lessivable, moins de 5 GU
-RAL 9003;Blanc travertin;Principale;Murs de la loggia / Cuisine, réserves, locaux techniques / Sanitaires : plafond;Mat (loggia) · satiné alimentaire lessivable (cuisine)
-RAL 170 30 35;Verde foresta;Secondaire;Remo (9 rue de Nevers) : devanture, murs et plafond de la salle;Laque satinée (façade) · mat (intérieur)
-RAL 010 30 40;Cherry;Appoint;Banquettes, laques du comptoir et soubassement de Remo, murs des sanitaires;Laque brillante 80+ GU · velours lessivable (sanitaires)
+﻿RAL;Couleur;Rôle;HEX;Application intérieure
+RAL 040 30 40;Rosso carminio;Principale;#811200;Selon le choix de l’architecte
+RAL 040 40 67;Terracotta;Principale;#BA3200;Selon le choix de l’architecte
+RAL 1015;Sand Dunes;Principale;#EFDBC0;Selon le choix de l’architecte
+RAL 9003;Blanc travertin;Principale;#F3F4F0;Selon le choix de l’architecte
+RAL 170 30 35;Verde foresta;Secondaire;#1A563D;Selon le choix de l’architecte
+RAL 010 30 40;Cherry;Appoint;#750831;Selon le choix de l’architecte
