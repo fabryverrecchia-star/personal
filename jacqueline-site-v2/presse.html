@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <!-- langue : un visiteur dont le navigateur n’est pas réglé en français arrive sur la version anglaise ;
      un choix fait avec le sélecteur FR / EN est mémorisé et toujours respecté -->
-<script>(function(){var K="jacqueline-lang";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"));}catch(x){}});try{if(localStorage.getItem(K)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];for(var i=0;i<l.length;i++)if(/^fr/i.test(l[i]))return;location.replace("en/presse.html"+location.hash);}catch(e){}})();</script>
+<script>(function(){var K="jacqueline-lang";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"));}catch(x){}});try{if(localStorage.getItem(K)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];for(var i=0;i<l.length;i++)if(/^fr/i.test(l[i]))return;location.replace("en/presse.html"+location.search+location.hash);}catch(e){}})();</script>
 <!-- Balise Google (Consent Mode v2) : tout est refusé par défaut ; gtm.js n’est chargé
      par le bandeau cookies qu’une fois l’accord du visiteur donné -->
 <script>
